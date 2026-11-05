@@ -36,3 +36,7 @@ Note: with all HOLD items still null, the site renders the empty-contacts state 
 - Privacy page (`site.privacy`) is Figma's draft text and still needs owner / legal review. Left out on purpose, per CLAUDE.md: "Draft. To be reviewed before launch." and the sentence "Contact details will be added before launch." (the Questions section ends after "...buttons on this site.").
 - 404 page copy is Figma's ("This room doesn’t exist." etc.) even though the 404 also covers non-room URLs. Owner may want neutral wording.
 - Privacy and 404 have no mobile or tablet frame in Figma: they stack in one column.
+
+## Phase 4 additions (motion)
+- No new copy. Owner decisions applied: 404 title "This page doesn’t exist." (room URLs keep "This room doesn’t exist."), lightbox caption drops the "Room N:" prefix (alt text unchanged).
+
