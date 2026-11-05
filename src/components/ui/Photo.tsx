@@ -48,9 +48,10 @@ export function Photo({ id, sizes, aspect = "4 / 5", position, crop, priority, s
     wrapStyle["--ar"] = aspect.base;
     wrapStyle["--ar-md"] = aspect.md;
   }
+  // <span class="block">, not <div>: valid inside a <button> (gallery thumbnails open the lightbox).
   return (
-    <div
-      className={cx("overflow-hidden bg-sand bg-cover", !square && "rounded-image", responsive && "aspect-(--ar) md:aspect-(--ar-md)", className)}
+    <span
+      className={cx("block overflow-hidden bg-sand bg-cover", !square && "rounded-image", responsive && "aspect-(--ar) md:aspect-(--ar-md)", className)}
       style={wrapStyle}
     >
       {/* eslint-disable-next-line @next/next/no-img-element -- images are pre-sized by scripts/process-images.mjs; next/image would drop the srcset (images.unoptimized) */}
@@ -67,6 +68,6 @@ export function Photo({ id, sizes, aspect = "4 / 5", position, crop, priority, s
         style={crop ? cropStyle(crop, m.width, m.height) : position ? { objectPosition: position } : undefined}
         className={cx("block", crop ? "max-w-none" : "h-full w-full object-cover", imgClassName)}
       />
-    </div>
+    </span>
   );
 }
