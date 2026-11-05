@@ -9,7 +9,7 @@ export function Hero() {
   const h = site.hero;
   const a = actions();
   return (
-    <section aria-labelledby="hero-title" className="relative isolate flex min-h-[780px] items-end bg-ink text-paper md:min-h-[900px]">
+    <section data-hero aria-labelledby="hero-title" className="relative isolate flex min-h-[780px] items-end bg-ink text-paper md:min-h-[900px]">
       <Photo id={h.image} sizes="100vw" aspect={null} square priority position={h.objectPosition} className="absolute inset-0 -z-20" />
       <div aria-hidden="true" className="hero-scrim-m absolute inset-0 -z-10 md:hidden" />
       <div aria-hidden="true" className="hero-scrim-d absolute inset-0 -z-10 hidden md:block" />
