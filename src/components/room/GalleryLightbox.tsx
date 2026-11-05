@@ -153,7 +153,7 @@ export function GalleryLightbox({ label, dialogLabel, photos, thumbs, copy }: Pr
     <>
       <ul className="grid grid-cols-2 gap-2 md:grid-cols-3 md:gap-6">
         {thumbs.map((t) => (
-          <li key={t.index} className={t.mobileHidden ? "max-md:hidden" : undefined}>
+          <li key={t.index} data-reveal="gallery" className={t.mobileHidden ? "max-md:hidden" : undefined}>
             <button
               type="button"
               aria-haspopup="dialog"
@@ -249,7 +249,7 @@ export function GalleryLightbox({ label, dialogLabel, photos, thumbs, copy }: Pr
           {/* The visible caption is the photo's alt text, already announced via the <img>; hidden from AT to avoid reading it twice. */}
           <div data-fade className="shell pt-[30px] pb-[max(2rem,env(safe-area-inset-bottom))] xl:grid xl:grid-cols-[1fr_640px_1fr] xl:items-baseline xl:pt-2.5 xl:pb-5">
             <p aria-hidden="true" className="text-caption xl:col-start-2">
-              {photo.alt}
+              {photo.caption}
             </p>
             <p className="mt-12 text-caption md:mt-4 xl:col-start-3 xl:mt-0 xl:justify-self-end">
               <span className="md:hidden">{copy.hintTouch}</span>
