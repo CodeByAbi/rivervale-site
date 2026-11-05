@@ -42,7 +42,8 @@ export const site = {
       C: "common-areas/06-dining-warm",
     } as Record<string, ImageId>,
     eyebrow: "Rivervale, Western Australia",
-    title: "A shared house in Rivervale.",
+    // One entry per headline line (Figma breaks it after "in" at 1440 and 390): the entrance animation masks each line, so the break is data, not measured.
+    title: ["A shared house in", "Rivervale."],
     sub: "Private bedrooms, a shared kitchen and living room, short stays.",
     primaryCta: "Message us", // WhatsApp; hidden when whatsappUrl is null
     secondaryCta: "See the rooms", // scrolls to #rooms
@@ -147,9 +148,11 @@ export const site = {
     ],
   },
 
+  // Owner decision: neutral title for any unknown URL; Figma's "This room doesn't exist." only for an invalid room URL.
   notFound: {
     eyebrow: "Page not found",
-    title: "This room doesn’t exist.",
+    title: "This page doesn’t exist.",
+    roomTitle: "This room doesn’t exist.",
     body: "The link may be old, or the address mistyped. The rooms that do exist are one click away.",
     rooms: "See the rooms",
     home: "Back to home",
@@ -356,6 +359,9 @@ export function roomPhotoIds(room: Room, folderIds: readonly string[]): ImageId[
   const rest = [...folderIds].sort();
   return [...new Set([room.pageCover ?? room.cover, ...grid, ...rest])].filter((id) => folderIds.includes(id));
 }
+
+// Visible lightbox caption: the photo's alt without the "Room 2:" prefix the manifest adds for screen readers (the alt itself stays whole).
+export const captionFromAlt = (alt: string) => alt.replace(/^Room \d+:\s*/, "").replace(/^./, (c) => c.toUpperCase());
 
 // Fact cells for a room page. Bed only when owner-confirmed; locationFact swaps the Suburb cell.
 export function roomFacts(room: Room): { label: string; value: string }[] {
