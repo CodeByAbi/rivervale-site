@@ -17,10 +17,23 @@ export const site = {
     airbnbUrl: null as string | null, // null => no Airbnb button in hero/CTA; "link pending" state only in dev/component docs
   },
 
+  contactLabels: { whatsapp: "WhatsApp", email: "Email", phone: "Call", airbnb: "View on Airbnb" },
+
+  nav: {
+    // Figma main frames say "Stay details" / "Location"; the later empty-contacts frame says "Plan your stay" (the merged section). Using the later one.
+    links: [
+      { label: "Rooms", href: "/#rooms" },
+      { label: "The house", href: "/#house" },
+      { label: "Plan your stay", href: "/#plan" },
+    ],
+    contact: "Contact",
+    menu: "Menu",
+  },
+
   // ONE field controls the hero photo. DECIDED by owner: candidate A (kitchen). B/C kept only for a quick re-test.
   hero: {
     image: "common-areas/04-kitchen" as ImageId, // candidate A, locked
-    objectPosition: "50% 70%",
+    objectPosition: "50% 38%", // Figma places the 1440x1920 photo at y -384 in the 900px frame => 384/1020
     candidates: {
       A: "common-areas/04-kitchen",
       B: "common-areas/01-living-fireplace", // crop so the TV is not dominant; remote/newspaper still in frame
@@ -34,14 +47,25 @@ export const site = {
   },
 
   intro: {
-    // Window + second sofa. Crop box (fractions of the 3:4 photo): x .40-1.00, y .30-.86; mobile x .30-1.00, y .33-.80.
+    // Window + second sofa, no floor lamp. Crop boxes are fractions of the 3:4 photo: [x0, y0, x1, y1].
     image: "common-areas/10-second-lounge-window" as ImageId,
-    objectPosition: "75% 55%",
+    crop: [0.4, 0.3, 1, 0.86] as const,
+    cropMobile: [0.3, 0.33, 1, 0.8] as const,
+    eyebrow: "The house",
     title: "Your own room. The rest of the house is shared.",
     body: [
       "Each bedroom is private. The kitchen, living room, dining area and laundry are shared with other guests.",
       "The living room has a fireplace and a wall-mounted TV; the kitchen has a gas cooktop and a dishwasher.",
     ],
+  },
+
+  roomsSection: {
+    eyebrow: "Rooms",
+    title: "Choose a room.",
+    aside: "Common areas and four bedrooms", // desktop only
+    swipeHint: "Swipe to see all five", // mobile rail only
+    tileLink: "View room",
+    wideLink: "View", // label on the full-width Common areas tile (desktop)
   },
 
   // Replaces the 6-row text list: 3 detail photos in an asymmetric grid (large + 2 stacked, right column offset 96px) + one line.
@@ -69,12 +93,34 @@ export const site = {
       { label: "Suburb", value: "Rivervale, WA 6103" },
       { label: "Booking", value: "Message us" },
     ],
-    map: { title: "Rivervale", buttonDesktop: "Show map", note: "Map loads on click. Suburb-level only.", noteTouch: "Map loads on tap. Suburb-level only." },
+    map: {
+      title: "Rivervale",
+      buttonDesktop: "Show map",
+      note: "Map loads on click. Suburb-level only.",
+      noteTouch: "Map loads on tap. Suburb-level only.",
+      iframeTitle: "Map of Rivervale, WA 6103",
+      // Suburb-level bbox, no marker. TODO(owner): sanity-check the framing; coordinates are approximate for the suburb centre.
+      embed: "https://www.openstreetmap.org/export/embed.html?bbox=115.88%2C-31.975%2C115.92%2C-31.94&layer=mapnik",
+    },
   },
 
   cta: {
+    eyebrow: "Get in touch",
     title: "Ask about a room.",
     body: "Message us with your dates and any questions.",
+  },
+
+  footer: {
+    tagline: "Short stays in Rivervale, WA 6103.",
+    roomsLabel: "Rooms",
+    stayLabel: "Stay", // column is desktop only
+    contactLabel: "Contact",
+    stay: [
+      { label: "Check-in from 3 PM", href: "/#plan" },
+      { label: "Check-out by 10 AM", href: "/#plan" },
+      { label: "Location", href: "/#plan" },
+    ],
+    privacy: "Privacy",
   },
 } as const;
 
@@ -97,7 +143,19 @@ export type Actions = {
   airbnb: { label: string; href: string } | null; // null => no Airbnb button
   stickyBar: boolean; // render the mobile bar only when WhatsApp exists
   navContact: boolean; // nav "Contact" button only when something to contact
+  contactHref: string | null; // where nav "Contact" points: first of WhatsApp, email, phone
 };
+
+// WhatsApp / email / phone as ready-to-render links, only the ones that exist. Used by the CTA block and footer.
+export type ContactLink = { key: "whatsapp" | "email" | "phone"; label: string; href: string };
+export function contactLinks(c: Contacts = site.contacts): ContactLink[] {
+  const l = site.contactLabels;
+  const out: ContactLink[] = [];
+  if (c.whatsappUrl) out.push({ key: "whatsapp", label: l.whatsapp, href: c.whatsappUrl });
+  if (c.email) out.push({ key: "email", label: l.email, href: `mailto:${c.email}` });
+  if (c.phone) out.push({ key: "phone", label: l.phone, href: `tel:${c.phone}` });
+  return out;
+}
 
 // One place that decides what renders when contacts are null (Figma: "Empty contacts state").
 export function actions(c: Contacts = site.contacts): Actions {
@@ -111,6 +169,7 @@ export function actions(c: Contacts = site.contacts): Actions {
     airbnb: bnb ? { label: "View on Airbnb", href: bnb } : null,
     stickyBar: ui.stickyBar.enabled && hasPrimary,
     navContact: !!(wa || mail || tel),
+    contactHref: contactLinks(c)[0]?.href ?? null,
   };
 }
 
