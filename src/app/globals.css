@@ -59,6 +59,8 @@ body {
 
 @media (min-width: 768px) {
   body { font-size: 18px; }
+  /* Desktop nav is fixed/sticky (88px): anchor jumps (#rooms, #house, #plan) must land below it. */
+  html { scroll-padding-top: 88px; }
 }
 
 /* Page gutter: 20 mobile, 40 tablet, 60 desktop; content caps at 1320 and centres above 1440. */
@@ -69,6 +71,10 @@ body {
   @media (min-width: 768px) { padding-inline: 40px; }
   @media (min-width: 1200px) { padding-inline: 60px; }
 }
+
+/* Lightbox: a photo reached by arrow/swipe fades in (opacity only, 0.5s). The opening photo flies in from its thumbnail instead. */
+@keyframes lb-fade { from { opacity: 0; } to { opacity: 1; } }
+.lb-fade { animation: lb-fade 0.5s var(--ease-out-expo) both; }
 
 /* `touch:` = no hover capability. Tailwind's own `hover:` already only fires under (hover: hover). */
 @custom-variant touch (@media (hover: none));
