@@ -1,0 +1,704 @@
+[
+  {
+    "output": "figma-assets/common-areas/01-living-fireplace.jpg",
+    "room": "common-areas",
+    "size": [
+      1200,
+      1600
+    ],
+    "orientation": "portrait",
+    "quality": "Wide-angle lean on right wall; dark sofa/rug lower-left suits text scrim.",
+    "sensitivity": "none found after zoomed review",
+    "role": "hero-candidate",
+    "alt": "Living room with charcoal leather sofas, a grey shag rug, round glass coffee table and a white stone fireplace beneath a wall-mounted TV.",
+    "needs_original": true,
+    "hero_reason": "Calmest common-area frame; dark lower-left takes a text scrim; warm fireplace focus."
+  },
+  {
+    "output": "figma-assets/common-areas/02-living-window.jpg",
+    "room": "common-areas",
+    "size": [
+      1200,
+      1600
+    ],
+    "orientation": "portrait",
+    "quality": "Strong wide-angle distortion at edges; bright window blows out.",
+    "sensitivity": "none found after zoomed review",
+    "role": "gallery",
+    "alt": "Living room seen from the doorway, leather sofas and armchair arranged around a round coffee table, window with blinds to the left.",
+    "needs_original": true,
+    "hero_reason": null
+  },
+  {
+    "output": "figma-assets/common-areas/03-fireplace-detail.jpg",
+    "room": "common-areas",
+    "size": [
+      1200,
+      1600
+    ],
+    "orientation": "portrait",
+    "quality": "Cables visible below TV; dumbbells on hearth.",
+    "sensitivity": "none found after zoomed review",
+    "role": "gallery",
+    "alt": "White stacked-stone fireplace with candles in the hearth, a large TV mounted above.",
+    "needs_original": true,
+    "hero_reason": null
+  },
+  {
+    "output": "figma-assets/common-areas/04-kitchen.jpg",
+    "room": "common-areas",
+    "size": [
+      1200,
+      1600
+    ],
+    "orientation": "portrait",
+    "quality": "Clean; LED kickboard lighting; bright counter lower-left (poor for text).",
+    "sensitivity": "none found after zoomed review",
+    "role": "hero-candidate",
+    "alt": "Kitchen with white stone island benchtop, gas cooktop, dishwasher and pendant lights, window over the sink.",
+    "needs_original": true,
+    "hero_reason": "Kitchen is the most 'shared house' signal; bright benchtop needs right-aligned text."
+  },
+  {
+    "output": "figma-assets/common-areas/05-dining-lounge.jpg",
+    "room": "common-areas",
+    "size": [
+      1200,
+      1600
+    ],
+    "orientation": "portrait",
+    "quality": "Even light; slight tilt.",
+    "sensitivity": "none found after zoomed review",
+    "role": "gallery",
+    "alt": "Glass dining table with four black chairs beside a leather sofa, timber-look floor.",
+    "needs_original": true,
+    "hero_reason": null
+  },
+  {
+    "output": "figma-assets/common-areas/06-dining-warm.jpg",
+    "room": "common-areas",
+    "size": [
+      1200,
+      1600
+    ],
+    "orientation": "portrait",
+    "quality": "Warm late light; clean composition.",
+    "sensitivity": "none found after zoomed review",
+    "role": "gallery",
+    "alt": "Dining area in warm afternoon light, glass table with four black upholstered chairs.",
+    "needs_original": true,
+    "hero_reason": null
+  },
+  {
+    "output": "figma-assets/common-areas/07-dining.jpg",
+    "room": "common-areas",
+    "size": [
+      1200,
+      1600
+    ],
+    "orientation": "portrait",
+    "quality": "Duplicate angle of dining; warm cast.",
+    "sensitivity": "none found after zoomed review",
+    "role": "gallery",
+    "alt": "Glass dining table and chairs with built-in cabinetry behind.",
+    "needs_original": true,
+    "hero_reason": null
+  },
+  {
+    "output": "figma-assets/common-areas/08-hallway.jpg",
+    "room": "common-areas",
+    "size": [
+      1200,
+      1600
+    ],
+    "orientation": "portrait",
+    "quality": "Narrow; strong verticals OK.",
+    "sensitivity": "none found after zoomed review",
+    "role": "gallery",
+    "alt": "Hallway with dark timber floor leading to a second lounge.",
+    "needs_original": true,
+    "hero_reason": null
+  },
+  {
+    "output": "figma-assets/common-areas/09-second-lounge.jpg",
+    "room": "common-areas",
+    "size": [
+      1200,
+      1600
+    ],
+    "orientation": "portrait",
+    "quality": "Soft window light; floor lamp dominates foreground.",
+    "sensitivity": "none found after zoomed review",
+    "role": "hero-candidate",
+    "alt": "Second lounge with leather sofas and a sculptural white floor lamp, French window with sheer curtains.",
+    "needs_original": true,
+    "hero_reason": "Soft natural window light, airy; good alt hero if a lighter mood is wanted."
+  },
+  {
+    "output": "figma-assets/common-areas/10-second-lounge-window.jpg",
+    "room": "common-areas",
+    "size": [
+      1200,
+      1600
+    ],
+    "orientation": "portrait",
+    "quality": "Lamp cut off left; dim.",
+    "sensitivity": "none found after zoomed review",
+    "role": "gallery",
+    "alt": "Leather sofa with faux-fur cushions in front of a French window.",
+    "needs_original": true,
+    "hero_reason": null
+  },
+  {
+    "output": "figma-assets/common-areas/11-laundry.jpg",
+    "room": "common-areas",
+    "size": [
+      1200,
+      1600
+    ],
+    "orientation": "portrait",
+    "quality": "Cleaning products and clutter visible.",
+    "sensitivity": "none found after zoomed review",
+    "role": "gallery",
+    "alt": "Laundry with stacked dryer and front-loading washing machine, tiled floor.",
+    "needs_original": true,
+    "hero_reason": null
+  },
+  {
+    "output": "figma-assets/room-1/01-bedroom-lamps.jpg",
+    "room": "room-1",
+    "size": [
+      1536,
+      2048
+    ],
+    "orientation": "portrait",
+    "quality": "Warm pendant lights; 1536 wide. Best bedroom shot.",
+    "sensitivity": "none found after zoomed review",
+    "role": "room-cover",
+    "alt": "Room 1: bed with patterned quilt and rolled towels, dark headboard, pendant lamps either side of a curtained window.",
+    "needs_original": true,
+    "hero_reason": null
+  },
+  {
+    "output": "figma-assets/room-1/02-bedroom.jpg",
+    "room": "room-1",
+    "size": [
+      1536,
+      2048
+    ],
+    "orientation": "portrait",
+    "quality": "Similar to cover; warmer cast.",
+    "sensitivity": "none found after zoomed review",
+    "role": "gallery",
+    "alt": "Room 1 bed with bedside tables and draped curtains behind.",
+    "needs_original": true,
+    "hero_reason": null
+  },
+  {
+    "output": "figma-assets/room-1/03-bedroom-wide.jpg",
+    "room": "room-1",
+    "size": [
+      1536,
+      2048
+    ],
+    "orientation": "portrait",
+    "quality": "Ceiling vent prominent.",
+    "sensitivity": "none found after zoomed review",
+    "role": "gallery",
+    "alt": "Room 1 from the door, bed centred under the window.",
+    "needs_original": true,
+    "hero_reason": null
+  },
+  {
+    "output": "figma-assets/room-1/04-bathroom-vanity.jpg",
+    "room": "room-1",
+    "size": [
+      1536,
+      2048
+    ],
+    "orientation": "portrait",
+    "quality": "Mirror reflects window curtain only.",
+    "sensitivity": "none found after zoomed review",
+    "role": "gallery",
+    "alt": "Bathroom with white vanity, mirror, and bathtub.",
+    "needs_original": true,
+    "hero_reason": null
+  },
+  {
+    "output": "figma-assets/room-1/05-bathroom-toilet.jpg",
+    "room": "room-1",
+    "size": [
+      1536,
+      2048
+    ],
+    "orientation": "portrait",
+    "quality": "Clean.",
+    "sensitivity": "none found after zoomed review",
+    "role": "gallery",
+    "alt": "Bathroom with feature stone-tile wall, toilet and floating vanity.",
+    "needs_original": true,
+    "hero_reason": null
+  },
+  {
+    "output": "figma-assets/room-1/06-bathroom-shower.jpg",
+    "room": "room-1",
+    "size": [
+      1536,
+      2048
+    ],
+    "orientation": "portrait",
+    "quality": "Shower curtain clutter.",
+    "sensitivity": "none found after zoomed review",
+    "role": "gallery",
+    "alt": "Bathtub and rain shower head with white tiles.",
+    "needs_original": true,
+    "hero_reason": null
+  },
+  {
+    "output": "figma-assets/room-1/07-bathroom-wide.jpg",
+    "room": "room-1",
+    "size": [
+      1536,
+      2048
+    ],
+    "orientation": "portrait",
+    "quality": "Toilet in foreground; bottles on bath ledge.",
+    "sensitivity": "none found after zoomed review",
+    "role": "gallery",
+    "alt": "Bathroom overview with bath, vanity and shower curtain.",
+    "needs_original": true,
+    "hero_reason": null
+  },
+  {
+    "output": "figma-assets/room-1/08-bathroom-door.jpg",
+    "room": "room-1",
+    "size": [
+      1536,
+      2048
+    ],
+    "orientation": "portrait",
+    "quality": "Duplicate of 0022.",
+    "sensitivity": "none found after zoomed review",
+    "role": "gallery",
+    "alt": "Bathroom seen from the doorway.",
+    "needs_original": true,
+    "hero_reason": null
+  },
+  {
+    "output": "figma-assets/room-1/09-bathroom-mirror.jpg",
+    "room": "room-1",
+    "size": [
+      1536,
+      2048
+    ],
+    "orientation": "portrait",
+    "quality": "Tight crop.",
+    "sensitivity": "none found after zoomed review",
+    "role": "gallery",
+    "alt": "Vanity basin and framed mirror.",
+    "needs_original": true,
+    "hero_reason": null
+  },
+  {
+    "output": "figma-assets/room-1/10-bathtub.jpg",
+    "room": "room-1",
+    "size": [
+      1536,
+      2048
+    ],
+    "orientation": "portrait",
+    "quality": "Tight detail.",
+    "sensitivity": "none found after zoomed review",
+    "role": "gallery",
+    "alt": "Bathtub with folded towel.",
+    "needs_original": true,
+    "hero_reason": null
+  },
+  {
+    "output": "figma-assets/room-2/01-bedroom.jpg",
+    "room": "room-2",
+    "size": [
+      1536,
+      2048
+    ],
+    "orientation": "portrait",
+    "quality": "Whole room readable; good light.",
+    "sensitivity": "none found after zoomed review",
+    "role": "room-cover",
+    "alt": "Room 2: bed with pink patterned quilt, faux-fur cushion, matching bedside tables and lamps, floral curtains.",
+    "needs_original": true,
+    "hero_reason": null
+  },
+  {
+    "output": "figma-assets/room-2/02-bed-detail.jpg",
+    "room": "room-2",
+    "size": [
+      1536,
+      2048
+    ],
+    "orientation": "portrait",
+    "quality": "Towels cut off left.",
+    "sensitivity": "none found after zoomed review",
+    "role": "gallery",
+    "alt": "Room 2 bed and bedside lamps.",
+    "needs_original": true,
+    "hero_reason": null
+  },
+  {
+    "output": "figma-assets/room-2/03-bed-angle.jpg",
+    "room": "room-2",
+    "size": [
+      1536,
+      2048
+    ],
+    "orientation": "portrait",
+    "quality": "Clean.",
+    "sensitivity": "none found after zoomed review",
+    "role": "gallery",
+    "alt": "Room 2 bed from the corner.",
+    "needs_original": true,
+    "hero_reason": null
+  },
+  {
+    "output": "figma-assets/room-2/04-bedroom-wide.jpg",
+    "room": "room-2",
+    "size": [
+      1536,
+      2048
+    ],
+    "orientation": "portrait",
+    "quality": "Vent prominent.",
+    "sensitivity": "none found after zoomed review",
+    "role": "gallery",
+    "alt": "Room 2 from the doorway.",
+    "needs_original": true,
+    "hero_reason": null
+  },
+  {
+    "output": "figma-assets/room-2/05-cushions.jpg",
+    "room": "room-2",
+    "size": [
+      1536,
+      2048
+    ],
+    "orientation": "portrait",
+    "quality": "Detail.",
+    "sensitivity": "none found after zoomed review",
+    "role": "gallery",
+    "alt": "Close view of cushions and quilt.",
+    "needs_original": true,
+    "hero_reason": null
+  },
+  {
+    "output": "figma-assets/room-2/06-door-tv.jpg",
+    "room": "room-2",
+    "size": [
+      1536,
+      2048
+    ],
+    "orientation": "portrait",
+    "quality": "Wall-mounted TV, door hooks.",
+    "sensitivity": "none found after zoomed review",
+    "role": "gallery",
+    "alt": "Room 2 wall-mounted TV beside the door.",
+    "needs_original": true,
+    "hero_reason": null
+  },
+  {
+    "output": "figma-assets/room-2/07-tv.jpg",
+    "room": "room-2",
+    "size": [
+      1536,
+      2048
+    ],
+    "orientation": "portrait",
+    "quality": "Cable visible.",
+    "sensitivity": "none found after zoomed review",
+    "role": "gallery",
+    "alt": "Wall-mounted TV.",
+    "needs_original": true,
+    "hero_reason": null
+  },
+  {
+    "output": "figma-assets/room-2/08-door-tv-2.jpg",
+    "room": "room-2",
+    "size": [
+      1536,
+      2048
+    ],
+    "orientation": "portrait",
+    "quality": "Duplicate.",
+    "sensitivity": "none found after zoomed review",
+    "role": "gallery",
+    "alt": "Door with hooks and wall-mounted TV.",
+    "needs_original": true,
+    "hero_reason": null
+  },
+  {
+    "output": "figma-assets/room-4/01-bedroom.jpg",
+    "room": "room-4",
+    "size": [
+      1536,
+      2048
+    ],
+    "orientation": "portrait",
+    "quality": "Balanced; two windows, mustard cushions.",
+    "sensitivity": "none found after zoomed review",
+    "role": "room-cover",
+    "alt": "Room 4: bed with grey quilted cover and mustard cushions between two windows with timber blinds, split-system air conditioner above.",
+    "needs_original": true,
+    "hero_reason": null
+  },
+  {
+    "output": "figma-assets/room-4/02-bedroom-close.jpg",
+    "room": "room-4",
+    "size": [
+      1536,
+      2048
+    ],
+    "orientation": "portrait",
+    "quality": "Tighter.",
+    "sensitivity": "none found after zoomed review",
+    "role": "gallery",
+    "alt": "Room 4 bed beneath the window.",
+    "needs_original": true,
+    "hero_reason": null
+  },
+  {
+    "output": "figma-assets/room-4/03-bedroom-long.jpg",
+    "room": "room-4",
+    "size": [
+      1536,
+      2048
+    ],
+    "orientation": "portrait",
+    "quality": "Shows room length.",
+    "sensitivity": "none found after zoomed review",
+    "role": "gallery",
+    "alt": "Room 4 looking toward the bed, floor lamp and side table.",
+    "needs_original": true,
+    "hero_reason": null
+  },
+  {
+    "output": "figma-assets/room-4/04-cushions.jpg",
+    "room": "room-4",
+    "size": [
+      1536,
+      2048
+    ],
+    "orientation": "portrait",
+    "quality": "Detail.",
+    "sensitivity": "none found after zoomed review",
+    "role": "gallery",
+    "alt": "Timber headboard and textured cushions.",
+    "needs_original": true,
+    "hero_reason": null
+  },
+  {
+    "output": "figma-assets/room-4/05-door-rack.jpg",
+    "room": "room-4",
+    "size": [
+      1536,
+      2048
+    ],
+    "orientation": "portrait",
+    "quality": "Clothes rack, TV.",
+    "sensitivity": "none found after zoomed review",
+    "role": "gallery",
+    "alt": "Room 4 with clothes rack, hanging organiser and wall TV.",
+    "needs_original": true,
+    "hero_reason": null
+  },
+  {
+    "output": "figma-assets/room-4/06-rack-tv.jpg",
+    "room": "room-4",
+    "size": [
+      1536,
+      2048
+    ],
+    "orientation": "portrait",
+    "quality": "Duplicate of 0033.",
+    "sensitivity": "none found after zoomed review",
+    "role": "gallery",
+    "alt": "Clothes rack and wall TV beside the window.",
+    "needs_original": true,
+    "hero_reason": null
+  },
+  {
+    "output": "figma-assets/room-6/01-bedroom-wide.jpg",
+    "room": "room-6",
+    "size": [
+      1536,
+      2048
+    ],
+    "orientation": "portrait",
+    "quality": "Shows full room; slight tilt.",
+    "sensitivity": "none found after zoomed review",
+    "role": "room-cover",
+    "alt": "Room 6: bed with charcoal lattice-pattern quilt, black metal bedhead and a pale timber side table.",
+    "needs_original": true,
+    "hero_reason": null
+  },
+  {
+    "output": "figma-assets/room-6/02-bedroom.jpg",
+    "room": "room-6",
+    "size": [
+      1536,
+      2048
+    ],
+    "orientation": "portrait",
+    "quality": "Curtain left.",
+    "sensitivity": "none found after zoomed review",
+    "role": "gallery",
+    "alt": "Room 6 bed with rolled towels.",
+    "needs_original": true,
+    "hero_reason": null
+  },
+  {
+    "output": "figma-assets/room-6/03-bedroom-angle.jpg",
+    "room": "room-6",
+    "size": [
+      1536,
+      2048
+    ],
+    "orientation": "portrait",
+    "quality": "Curtain intrudes.",
+    "sensitivity": "none found after zoomed review",
+    "role": "gallery",
+    "alt": "Room 6 from beside the curtain.",
+    "needs_original": true,
+    "hero_reason": null
+  },
+  {
+    "output": "figma-assets/room-6/04-bed-detail.jpg",
+    "room": "room-6",
+    "size": [
+      1536,
+      2048
+    ],
+    "orientation": "portrait",
+    "quality": "Detail.",
+    "sensitivity": "none found after zoomed review",
+    "role": "gallery",
+    "alt": "Bedhead and patterned cushions.",
+    "needs_original": true,
+    "hero_reason": null
+  },
+  {
+    "output": "figma-assets/room-6/05-tv-shelf.jpg",
+    "room": "room-6",
+    "size": [
+      1536,
+      2048
+    ],
+    "orientation": "portrait",
+    "quality": "Cable visible.",
+    "sensitivity": "none found after zoomed review",
+    "role": "gallery",
+    "alt": "TV on a white cube shelf unit.",
+    "needs_original": true,
+    "hero_reason": null
+  },
+  {
+    "output": "figma-assets/room-6/06-wardrobe.jpg",
+    "room": "room-6",
+    "size": [
+      1536,
+      2048
+    ],
+    "orientation": "portrait",
+    "quality": "Plain.",
+    "sensitivity": "none found after zoomed review",
+    "role": "gallery",
+    "alt": "Freestanding double-door wardrobe.",
+    "needs_original": true,
+    "hero_reason": null
+  },
+  {
+    "output": "figma-assets/room-6/07-wardrobe-2.jpg",
+    "room": "room-6",
+    "size": [
+      1536,
+      2048
+    ],
+    "orientation": "portrait",
+    "quality": "Duplicate of 0051.",
+    "sensitivity": "none found after zoomed review",
+    "role": "gallery",
+    "alt": "Wardrobe and side table.",
+    "needs_original": true,
+    "hero_reason": null
+  },
+  {
+    "output": null,
+    "room": "common-areas",
+    "size": [
+      1200,
+      1600
+    ],
+    "orientation": "portrait",
+    "quality": "Cluttered laundry duplicate; 0090 kept.",
+    "sensitivity": "none",
+    "role": "exclude"
+  },
+  {
+    "output": null,
+    "role": "exclude",
+    "sensitivity": "printed signage on a door (close-up)"
+  },
+  {
+    "output": null,
+    "role": "exclude",
+    "sensitivity": "printed signage on a door (close-up)"
+  },
+  {
+    "output": null,
+    "role": "exclude",
+    "sensitivity": "printed signage on a door (close-up)"
+  },
+  {
+    "output": null,
+    "role": "exclude",
+    "sensitivity": "door signage visible in background"
+  },
+  {
+    "output": null,
+    "role": "exclude",
+    "sensitivity": "door signage visible in background"
+  },
+  {
+    "output": null,
+    "role": "exclude",
+    "sensitivity": "printed notice on a wall that may carry contact details"
+  },
+  {
+    "output": null,
+    "role": "exclude",
+    "sensitivity": "printed notice on a wall that may carry contact details"
+  },
+  {
+    "output": null,
+    "role": "exclude",
+    "sensitivity": "printed notice on a wall that may carry contact details"
+  },
+  {
+    "output": null,
+    "role": "exclude",
+    "sensitivity": "printed notice on a wall that may carry contact details"
+  },
+  {
+    "output": null,
+    "role": "exclude",
+    "sensitivity": "printed notice on a wall that may carry contact details"
+  },
+  {
+    "output": null,
+    "role": "exclude",
+    "sensitivity": "printed notice on a wall that may carry contact details"
+  },
+  {
+    "output": null,
+    "role": "exclude",
+    "sensitivity": "papers on an appliance, unverifiable content"
+  }
+]

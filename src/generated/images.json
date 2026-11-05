@@ -1,0 +1,663 @@
+{
+ "common-areas/01-living-fireplace": {
+  "id": "common-areas/01-living-fireplace",
+  "room": "common-areas",
+  "name": "01-living-fireplace",
+  "alt": "Living room with charcoal leather sofas, a grey shag rug, round glass coffee table and a white stone fireplace beneath a wall-mounted TV.",
+  "role": "hero-candidate",
+  "width": 1200,
+  "height": 1600,
+  "widths": [
+   480,
+   768,
+   1200
+  ],
+  "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAABQBACdASoQABUAPu1kqU2ppaQiMAgBMB2JZwDMHB5/BHyUBq6rmCVIJKeAAP7Fd3bcR6JSLpLUrS8bXMrOHWgmZyoCtgAcqGZeM8VWTq2aAkVE4PwO3AAA"
+ },
+ "common-areas/02-living-window": {
+  "id": "common-areas/02-living-window",
+  "room": "common-areas",
+  "name": "02-living-window",
+  "alt": "Living room seen from the doorway, leather sofas and armchair arranged around a round coffee table, window with blinds to the left.",
+  "role": "gallery",
+  "width": 1200,
+  "height": 1600,
+  "widths": [
+   480,
+   768,
+   1200
+  ],
+  "blurDataURL": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADwAwCdASoQABUAPu1mqk4ppaOiMAgBMB2JZwDMHBrNqvtG4VcIGcnQAP7V/5wWrzjQD30/z3HMYxFERG0tAKCmuSsQocswRb9cgcxCvVihtruIVNdjoXN1eskqBUAA"
+ },
+ "common-areas/03-fireplace-detail": {
+  "id": "common-areas/03-fireplace-detail",
+  "room": "common-areas",
+  "name": "03-fireplace-detail",
+  "alt": "White stacked-stone fireplace with candles in the hearth, a large TV mounted above.",
+  "role": "gallery",
+  "width": 1200,
+  "height": 1600,
+  "widths": [
+   480,
+   768,
+   1200
+  ],
+  "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADQAwCdASoQABUAPu1kq04ppaQiMAgBMB2JZQDLLBPMZ1tx7d2eRAgA/siPx3QKHlyARzPL+eLVAaCC55HPGW0MysuetKr2FRx5WAVEnY7GxpDBLhpxAAAA"
+ },
+ "common-areas/04-kitchen": {
+  "id": "common-areas/04-kitchen",
+  "room": "common-areas",
+  "name": "04-kitchen",
+  "alt": "Kitchen with white stone island benchtop, gas cooktop, dishwasher and pendant lights, window over the sink.",
+  "role": "hero-candidate",
+  "width": 1200,
+  "height": 1600,
+  "widths": [
+   480,
+   768,
+   1200
+  ],
+  "blurDataURL": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAACwAwCdASoQABUAPu1mqk4ppaOiMAgBMB2JYwAAWxKApawjRYzpAAD+XZvX8h2k01boC+Jekar4njyQ2DG3+1uXXe5o8/d8mWETl6jgxyB8zAABUcXIu+pWg4cVx5bIX+34K0gAAAA="
+ },
+ "common-areas/05-dining-lounge": {
+  "id": "common-areas/05-dining-lounge",
+  "room": "common-areas",
+  "name": "05-dining-lounge",
+  "alt": "Glass dining table with four black chairs beside a leather sofa, timber-look floor.",
+  "role": "gallery",
+  "width": 1200,
+  "height": 1600,
+  "widths": [
+   480,
+   768,
+   1200
+  ],
+  "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAACwAwCdASoQABUALrV2u12jqampiYC0SxgGFAHpUdlzhyA2scC4DADatmyL2L2GI60DDs0EmAnUEvUEcjbkREK/97lsV4nTPrDz+7sl9BgAAA=="
+ },
+ "common-areas/06-dining-warm": {
+  "id": "common-areas/06-dining-warm",
+  "room": "common-areas",
+  "name": "06-dining-warm",
+  "alt": "Dining area in warm afternoon light, glass table with four black upholstered chairs.",
+  "role": "gallery",
+  "width": 1200,
+  "height": 1600,
+  "widths": [
+   480,
+   768,
+   1200
+  ],
+  "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADQAwCdASoQABUAPu1krU2ppaSiMAgBMB2JQBdl4AAz5RfIGkFZXHAA/FpLgMfyX2+JJm8j//dcIjtnw74M+Gz7GA/LUgRM8pYJwpR741bhmAAA"
+ },
+ "common-areas/07-dining": {
+  "id": "common-areas/07-dining",
+  "room": "common-areas",
+  "name": "07-dining",
+  "alt": "Glass dining table and chairs with built-in cabinetry behind.",
+  "role": "gallery",
+  "width": 1200,
+  "height": 1600,
+  "widths": [
+   480,
+   768,
+   1200
+  ],
+  "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwAwCdASoQABUALrV2u12jqampiYC0SgC7IIjGBoGYMeFa8ujtwAD8UpLu07dX4ZB44aFjzIBajWZNMncNQRcm27R74TTJVo+8eSSFbaBxeEi4AAA="
+ },
+ "common-areas/08-hallway": {
+  "id": "common-areas/08-hallway",
+  "room": "common-areas",
+  "name": "08-hallway",
+  "alt": "Hallway with dark timber floor leading to a second lounge.",
+  "role": "gallery",
+  "width": 1200,
+  "height": 1600,
+  "widths": [
+   480,
+   768,
+   1200
+  ],
+  "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADQAwCdASoQABUAPu1orU2ppqSiMAgBMB2JZwAAQfFm2IZTKwVVomAA/f14IQB1sKgRw7cjqb5FjradVL8Hy0Qbtseh2WN2iNd5S0AA"
+ },
+ "common-areas/09-second-lounge": {
+  "id": "common-areas/09-second-lounge",
+  "room": "common-areas",
+  "name": "09-second-lounge",
+  "alt": "Second lounge with leather sofas and a sculptural white floor lamp, French window with sheer curtains.",
+  "role": "hero-candidate",
+  "width": 1200,
+  "height": 1600,
+  "widths": [
+   480,
+   768,
+   1200
+  ],
+  "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADQAwCdASoQABUAPu1kq04ppaQiMAgBMB2JZwAAW+/soIxLHrLU18AA/FMd7ZExX+mB6pJyrzKCHM6P/OiFaCS4x0XZL6BFeGsnoAAA"
+ },
+ "common-areas/10-second-lounge-window": {
+  "id": "common-areas/10-second-lounge-window",
+  "room": "common-areas",
+  "name": "10-second-lounge-window",
+  "alt": "Leather sofa with faux-fur cushions in front of a French window.",
+  "role": "gallery",
+  "width": 1200,
+  "height": 1600,
+  "widths": [
+   480,
+   768,
+   1200
+  ],
+  "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAACwAwCdASoQABUAPu1kq04ppaQiMAgBMB2JZwDG9Bq/p3Jdv3oKHADW2hU5/KGuOgDJ8vTnX5ARMKNuGt3E4PlAXdgaBcEgAAA="
+ },
+ "common-areas/11-laundry": {
+  "id": "common-areas/11-laundry",
+  "room": "common-areas",
+  "name": "11-laundry",
+  "alt": "Laundry with stacked dryer and front-loading washing machine, tiled floor.",
+  "role": "gallery",
+  "width": 1200,
+  "height": 1600,
+  "widths": [
+   480,
+   768,
+   1200
+  ],
+  "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAACwAwCdASoQABUAPu1kq04ppaQiMAgBMB2JZwDCgBE1vCBXmW8RiAD3QXCt9GR8WyYEsBvi5NxdObKKMyvF8TjSFrU7Q02VTqXXZB90h9RN8vIt60xWp2PcXwAAAA=="
+ },
+ "room-1/01-bedroom-lamps": {
+  "id": "room-1/01-bedroom-lamps",
+  "room": "room-1",
+  "name": "01-bedroom-lamps",
+  "alt": "Room 1: bed with patterned quilt and rolled towels, dark headboard, pendant lamps either side of a curtained window.",
+  "role": "room-cover",
+  "width": 1500,
+  "height": 2000,
+  "widths": [
+   480,
+   768,
+   1200,
+   1500
+  ],
+  "blurDataURL": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAABQBACdASoQABUAPu1iqk2ppaQiMAgBMB2JYwCACFBA0D7iooDY2+nbFQHAAP6NyXC507uyQLmUbItwmKPlxKbof3PY5NED2mh6A4BMg8J2ZafARxYxNaUK0I6cDSYNtZZAAA=="
+ },
+ "room-1/02-bedroom": {
+  "id": "room-1/02-bedroom",
+  "room": "room-1",
+  "name": "02-bedroom",
+  "alt": "Room 1 bed with bedside tables and draped curtains behind.",
+  "role": "gallery",
+  "width": 1500,
+  "height": 2000,
+  "widths": [
+   480,
+   768,
+   1200,
+   1500
+  ],
+  "blurDataURL": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADQAwCdASoQABUAPu1kqU4ppaOiMAgBMB2JYwC06BhrANc4Fs2D4AAA/q8eDh2920i+g1HbOit494IskKidJ6cemK63IObXbr5WuGYu68S9X14HcLD1PYqOiEhJwJXU0mNh+EIAAAA="
+ },
+ "room-1/03-bedroom-wide": {
+  "id": "room-1/03-bedroom-wide",
+  "room": "room-1",
+  "name": "03-bedroom-wide",
+  "alt": "Room 1 from the door, bed centred under the window.",
+  "role": "gallery",
+  "width": 1500,
+  "height": 2000,
+  "widths": [
+   480,
+   768,
+   1200,
+   1500
+  ],
+  "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAACwAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JZQDImBTd/YE4Hu8WcADdbYf6Rby6UJIHlruT7o6vk0am1CxIhSDmQ7zPEmyvrBwPFrhcM41oAA=="
+ },
+ "room-1/04-bathroom-vanity": {
+  "id": "room-1/04-bathroom-vanity",
+  "room": "room-1",
+  "name": "04-bathroom-vanity",
+  "alt": "Bathroom with white vanity, mirror, and bathtub.",
+  "role": "gallery",
+  "width": 1500,
+  "height": 2000,
+  "widths": [
+   480,
+   768,
+   1200,
+   1500
+  ],
+  "blurDataURL": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAACQAwCdASoQABUAPu1kq04ppaQiMAgBMB2JZwAAKFdpC54ckfbAAPdBWZbGBmvkqq9euJhLucl/nPSMxru4YThYfklp8dQkMneXq2f240Ij9N5JeAAAAA=="
+ },
+ "room-1/05-bathroom-toilet": {
+  "id": "room-1/05-bathroom-toilet",
+  "room": "room-1",
+  "name": "05-bathroom-toilet",
+  "alt": "Bathroom with feature stone-tile wall, toilet and floating vanity.",
+  "role": "gallery",
+  "width": 1500,
+  "height": 2000,
+  "widths": [
+   480,
+   768,
+   1200,
+   1500
+  ],
+  "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAACwAwCdASoQABUAPu1mqk4ppaOiMAgBMB2JZwAAJ2AZIIrEgWGvgADNXwrEgQRRiFgUe1c+7La8WfuCH9YFVWYwnpzacVroC6FUFTvUfLpX7QdZNJGJ6oJpLwAAAA=="
+ },
+ "room-1/06-bathroom-shower": {
+  "id": "room-1/06-bathroom-shower",
+  "room": "room-1",
+  "name": "06-bathroom-shower",
+  "alt": "Bathtub and rain shower head with white tiles.",
+  "role": "gallery",
+  "width": 1500,
+  "height": 2000,
+  "widths": [
+   480,
+   768,
+   1200,
+   1500
+  ],
+  "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAACwAwCdASoQABUAPu1qrU8ppiQiMAgBMB2JZwAALXif42f9+UhiAAD3BnMuQZM9pKuj/tUN5qBM97ZBgZ/GpY0Veyo9590iLDeSDXghUEQJeAAA"
+ },
+ "room-1/07-bathroom-wide": {
+  "id": "room-1/07-bathroom-wide",
+  "room": "room-1",
+  "name": "07-bathroom-wide",
+  "alt": "Bathroom overview with bath, vanity and shower curtain.",
+  "role": "gallery",
+  "width": 1500,
+  "height": 2000,
+  "widths": [
+   480,
+   768,
+   1200,
+   1500
+  ],
+  "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADQAwCdASoQABUAPu1kq04ppaQiMAgBMB2JZwDG9A8p+ZnTnH4L+6gAzTUPZV2FmzT3X+fVLhfsG5YPY7qNxycwkCHDZpVhMmLEUyqBsboAe2l6Uy4sD5wA"
+ },
+ "room-1/08-bathroom-door": {
+  "id": "room-1/08-bathroom-door",
+  "room": "room-1",
+  "name": "08-bathroom-door",
+  "alt": "Bathroom seen from the doorway.",
+  "role": "gallery",
+  "width": 1500,
+  "height": 2000,
+  "widths": [
+   480,
+   768,
+   1200,
+   1500
+  ],
+  "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACQAgCdASoQABUAA4BaJZwAAv6MnciZUyjVZEUOQAD9Q/0sior63cz41u/qsobOjI0eAMS/uATEpUBkMHI3mCOLc8vMG5hdQabsBwAA"
+ },
+ "room-1/09-bathroom-mirror": {
+  "id": "room-1/09-bathroom-mirror",
+  "room": "room-1",
+  "name": "09-bathroom-mirror",
+  "alt": "Vanity basin and framed mirror.",
+  "role": "gallery",
+  "width": 1500,
+  "height": 2000,
+  "widths": [
+   480,
+   768,
+   1200,
+   1500
+  ],
+  "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADwAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JZwAAPD/RsyYLLI0hte8AAP2mwZ6i4zOftupkno5ILNmjAaZ5aIM8HGGHrjO4kTm6+Yu1jsZCr7/uU1wRAAAA"
+ },
+ "room-1/10-bathtub": {
+  "id": "room-1/10-bathtub",
+  "room": "room-1",
+  "name": "10-bathtub",
+  "alt": "Bathtub with folded towel.",
+  "role": "gallery",
+  "width": 1500,
+  "height": 2000,
+  "widths": [
+   480,
+   768,
+   1200,
+   1500
+  ],
+  "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAABQAwCdASoQABUAPu1Ct1apoqakGAEwHYlnAAA/TdYbU2ZFAAD+8qa+BHEY7LUUX9TfcoXXQ3jEcA2cLOSMv814Oo/HHAAA"
+ },
+ "room-2/01-bedroom": {
+  "id": "room-2/01-bedroom",
+  "room": "room-2",
+  "name": "01-bedroom",
+  "alt": "Room 2: bed with pink patterned quilt, faux-fur cushion, matching bedside tables and lamps, floral curtains.",
+  "role": "room-cover",
+  "width": 1500,
+  "height": 2000,
+  "widths": [
+   480,
+   768,
+   1200,
+   1500
+  ],
+  "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwAwCdASoQABUAPu1oqk6ppiQiMAgBMB2JZQC/OA06QmS5YBGJgADpN4h1FLxouWhZnNAhuL1f78PooQO9HM9d93k243xaqyc5iG5D2ypKx9FAAAA="
+ },
+ "room-2/02-bed-detail": {
+  "id": "room-2/02-bed-detail",
+  "room": "room-2",
+  "name": "02-bed-detail",
+  "alt": "Room 2 bed and bedside lamps.",
+  "role": "gallery",
+  "width": 1500,
+  "height": 2000,
+  "widths": [
+   480,
+   768,
+   1200,
+   1500
+  ],
+  "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwAwCdASoQABUAPu1kq04ppaQiMAgBMB2JZQC7ABKIaH4CEZ9yYADZw6D0JPU6stiEBRS1SO5hWdb806LqVesobwxLI7zIepLU9E64P6mxF9JwAAA="
+ },
+ "room-2/03-bed-angle": {
+  "id": "room-2/03-bed-angle",
+  "room": "room-2",
+  "name": "03-bed-angle",
+  "alt": "Room 2 bed from the corner.",
+  "role": "gallery",
+  "width": 1500,
+  "height": 2000,
+  "widths": [
+   480,
+   768,
+   1200,
+   1500
+  ],
+  "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAQBACdASoQABUAPu1kq04ppaQiMAgBMB2JZQCw7B7Fs93fDmDPZaG6AAD8WNtovvekL1QVMZar/+XIbbQm8y/sZwum6FxYJqd1AT/k7ZJXdVihccALetd8qgAAAA=="
+ },
+ "room-2/04-bedroom-wide": {
+  "id": "room-2/04-bedroom-wide",
+  "room": "room-2",
+  "name": "04-bedroom-wide",
+  "alt": "Room 2 from the doorway.",
+  "role": "gallery",
+  "width": 1500,
+  "height": 2000,
+  "widths": [
+   480,
+   768,
+   1200,
+   1500
+  ],
+  "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAACQAwCdASoQABUAPu1orU6ppiSiMAgBMB2JZQCo9Az1WbBLg4LwAOdUUx0SZVFaZ/ZMMnRMeSBg4TADf9W27ZdbhMzCNFVhHSw4Qqoyy7VYgAAA"
+ },
+ "room-2/05-cushions": {
+  "id": "room-2/05-cushions",
+  "room": "room-2",
+  "name": "05-cushions",
+  "alt": "Close view of cushions and quilt.",
+  "role": "gallery",
+  "width": 1500,
+  "height": 2000,
+  "widths": [
+   480,
+   768,
+   1200,
+   1500
+  ],
+  "blurDataURL": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADwAwCdASoQABUAPu1mqk4ppaOiMAgBMB2JYwC7ABiuJi8TQ/vAhdVQAPgWYLt+q7AqxOQDz46ZkQIv9irtZhOONYFnbBBnoVACS/b+HR7//NqfLGoAAA=="
+ },
+ "room-2/06-door-tv": {
+  "id": "room-2/06-door-tv",
+  "room": "room-2",
+  "name": "06-door-tv",
+  "alt": "Room 2 wall-mounted TV beside the door.",
+  "role": "gallery",
+  "width": 1500,
+  "height": 2000,
+  "widths": [
+   480,
+   768,
+   1200,
+   1500
+  ],
+  "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAABwAwCdASoQABUALrV2u12jqampiYC0SygFR6FkoxwQfS7ydMAA/hHW4+0Xh6oMrsDGKef9i/2L8olqNRsD9Q/Y8v8LPOwEloAAAA=="
+ },
+ "room-2/07-tv": {
+  "id": "room-2/07-tv",
+  "room": "room-2",
+  "name": "07-tv",
+  "alt": "Wall-mounted TV.",
+  "role": "gallery",
+  "width": 1500,
+  "height": 2000,
+  "widths": [
+   480,
+   768,
+   1200,
+   1500
+  ],
+  "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACQAwCdASoQABUAPu1orU2ppqSiMAgBMB2JZwDKABee/R5iAfswAMplcX4/Rxxdqxg0nCqIZr69mQebMpxY+RiCFdj/hiH3bgAAAA=="
+ },
+ "room-2/08-door-tv-2": {
+  "id": "room-2/08-door-tv-2",
+  "room": "room-2",
+  "name": "08-door-tv-2",
+  "alt": "Door with hooks and wall-mounted TV.",
+  "role": "gallery",
+  "width": 1500,
+  "height": 2000,
+  "widths": [
+   480,
+   768,
+   1200,
+   1500
+  ],
+  "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAABQAwCdASoQABUAPu1kq04ppaQiMAgBMB2JZQCsABMkWQe3AACmlSmRp1uQLiK4X4a2kA3E7ohukdY05GXmKwgd/njiGP9/jogAAA=="
+ },
+ "room-4/01-bedroom": {
+  "id": "room-4/01-bedroom",
+  "room": "room-4",
+  "name": "01-bedroom",
+  "alt": "Room 4: bed with grey quilted cover and mustard cushions between two windows with timber blinds, split-system air conditioner above.",
+  "role": "room-cover",
+  "width": 1500,
+  "height": 2000,
+  "widths": [
+   480,
+   768,
+   1200,
+   1500
+  ],
+  "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JZQDHFMgBjtTbwgc5QAD3BsrZkZfOeFL63FXlSlFiBldK8c9kGTvAW81KA5d17vuKLJqVWKm/XOEAAAA="
+ },
+ "room-4/02-bedroom-close": {
+  "id": "room-4/02-bedroom-close",
+  "room": "room-4",
+  "name": "02-bedroom-close",
+  "alt": "Room 4 bed beneath the window.",
+  "role": "gallery",
+  "width": 1500,
+  "height": 2000,
+  "widths": [
+   480,
+   768,
+   1200,
+   1500
+  ],
+  "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQBACdASoQABUAPu1orU6ppiSiMAgBMB2JZQDHFHACdd5UENK7I/9XTAD8fX6R2jRk/JTFsfjDXw2wewjN2bh+6rsuY5pUaVzl/XRNW11B/tSPNlbYAAAA"
+ },
+ "room-4/03-bedroom-long": {
+  "id": "room-4/03-bedroom-long",
+  "room": "room-4",
+  "name": "03-bedroom-long",
+  "alt": "Room 4 looking toward the bed, floor lamp and side table.",
+  "role": "gallery",
+  "width": 1500,
+  "height": 2000,
+  "widths": [
+   480,
+   768,
+   1200,
+   1500
+  ],
+  "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACwAwCdASoQABUAPu1Ct1apoqakGAEwHYllAMTYYSyKyiJmOfjQAADg/UB9ZZZ8Rj1F61Y81Lo/7R99WeASkfpXOWJLWicg0EhLtEoA"
+ },
+ "room-4/04-cushions": {
+  "id": "room-4/04-cushions",
+  "room": "room-4",
+  "name": "04-cushions",
+  "alt": "Timber headboard and textured cushions.",
+  "role": "gallery",
+  "width": 1500,
+  "height": 2000,
+  "widths": [
+   480,
+   768,
+   1200,
+   1500
+  ],
+  "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAACwAwCdASoQABUAPu1kq04ppaQiMAgBMB2JZQDCoMgA4Ag7L86cAAD8Tq6TpH6lEk7rz3WhvJdtBwAR9tp4STPhyNPsuZt3dP5E0QXE6wfEzAAA"
+ },
+ "room-4/05-door-rack": {
+  "id": "room-4/05-door-rack",
+  "room": "room-4",
+  "name": "05-door-rack",
+  "alt": "Room 4 with clothes rack, hanging organiser and wall TV.",
+  "role": "gallery",
+  "width": 1500,
+  "height": 2000,
+  "widths": [
+   480,
+   768,
+   1200,
+   1500
+  ],
+  "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACwAwCdASoQABUAPu1krU2ppaSiMAgBMB2JZQAAPa7NyUQNE7P5AADndeKU9tesgsWSxKDRMkRWU6TfDYj49q3B3L9aV9dZFnRyt9/8CGFqtVjozRIqn+AA"
+ },
+ "room-4/06-rack-tv": {
+  "id": "room-4/06-rack-tv",
+  "room": "room-4",
+  "name": "06-rack-tv",
+  "alt": "Clothes rack and wall TV beside the window.",
+  "role": "gallery",
+  "width": 1500,
+  "height": 2000,
+  "widths": [
+   480,
+   768,
+   1200,
+   1500
+  ],
+  "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADQAgCdASoQABUAA4BaJYwC7AEWO2UzHp1G/Jd0L3eAAPx+CzToHq42VIS25SdZ6x6ioc34ty+O8IrIikVy03ei25qfZd2deYkxtEE8SyMsXKRYkAA="
+ },
+ "room-6/01-bedroom-wide": {
+  "id": "room-6/01-bedroom-wide",
+  "room": "room-6",
+  "name": "01-bedroom-wide",
+  "alt": "Room 6: bed with charcoal lattice-pattern quilt, black metal bedhead and a pale timber side table.",
+  "role": "room-cover",
+  "width": 1500,
+  "height": 2000,
+  "widths": [
+   480,
+   768,
+   1200,
+   1500
+  ],
+  "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAACwAwCdASoQABUAPu1orU6ppiSiMAgBMB2JZQAAKwVfo6H32XB4GAD52lU1Q4lWsZZhD+BsqnZCJ6fg0vxRjsRAY6tJQbsxrgPZGkC5cAAUCgAA"
+ },
+ "room-6/02-bedroom": {
+  "id": "room-6/02-bedroom",
+  "room": "room-6",
+  "name": "02-bedroom",
+  "alt": "Room 6 bed with rolled towels.",
+  "role": "gallery",
+  "width": 1500,
+  "height": 2000,
+  "widths": [
+   480,
+   768,
+   1200,
+   1500
+  ],
+  "blurDataURL": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAQBACdASoQABUAPu1yrU+pp6QiMAgBMB2JZQCdAGYG+Iimg6KItcas4AD2uouDHpjqrEETeXtuNy2ADO/D3SkoSUGFrlQbjGyAy5NJBYee2n3tuY5j+cL76bjpwr8ptAA="
+ },
+ "room-6/03-bedroom-angle": {
+  "id": "room-6/03-bedroom-angle",
+  "room": "room-6",
+  "name": "03-bedroom-angle",
+  "alt": "Room 6 from beside the curtain.",
+  "role": "gallery",
+  "width": 1500,
+  "height": 2000,
+  "widths": [
+   480,
+   768,
+   1200,
+   1500
+  ],
+  "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAACQAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JZwDG9ArUYBg6dpIAAP2MBkzQIC3QtuiR9zmMcEcbIheqA0jEo9/0oLPCsDNhAZhccTqWfswlkAAA"
+ },
+ "room-6/04-bed-detail": {
+  "id": "room-6/04-bed-detail",
+  "room": "room-6",
+  "name": "04-bed-detail",
+  "alt": "Bedhead and patterned cushions.",
+  "role": "gallery",
+  "width": 1500,
+  "height": 2000,
+  "widths": [
+   480,
+   768,
+   1200,
+   1500
+  ],
+  "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADQAwCdASoQABUAPu1mqk2ppaQiMAgBMB2JZwAAW+k3+gYbRJCZPwAA/c4pWeCEsIRHGrvMQqd+MzJrjrgRK19ix0C8V0AA"
+ },
+ "room-6/05-tv-shelf": {
+  "id": "room-6/05-tv-shelf",
+  "room": "room-6",
+  "name": "05-tv-shelf",
+  "alt": "TV on a white cube shelf unit.",
+  "role": "gallery",
+  "width": 1500,
+  "height": 2000,
+  "widths": [
+   480,
+   768,
+   1200,
+   1500
+  ],
+  "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAADwAwCdASoQABUAPu1mqk2ppaQiMAgBMB2JZQB3AARfDtElJGD0AkAAAP4BLoorcgMXc09E/9RofOEQNY+wHyVX8i5Z3rJPXoSSR0YIoJKfiq4ty8h+Go/3sI+AAA=="
+ },
+ "room-6/06-wardrobe": {
+  "id": "room-6/06-wardrobe",
+  "room": "room-6",
+  "name": "06-wardrobe",
+  "alt": "Freestanding double-door wardrobe.",
+  "role": "gallery",
+  "width": 1500,
+  "height": 2000,
+  "widths": [
+   480,
+   768,
+   1200,
+   1500
+  ],
+  "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADwAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JZQABJO/PmSBbGWcYjdoAAP53TPYxpuN3/AliGx9BpS9uvys6OhRT5fz4aPCXjsQYYrnphXDIAA=="
+ },
+ "room-6/07-wardrobe-2": {
+  "id": "room-6/07-wardrobe-2",
+  "room": "room-6",
+  "name": "07-wardrobe-2",
+  "alt": "Wardrobe and side table.",
+  "role": "gallery",
+  "width": 1500,
+  "height": 2000,
+  "widths": [
+   480,
+   768,
+   1200,
+   1500
+  ],
+  "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACwAwCdASoQABUAPu1krU2ppaSiMAgBMB2JZQC06BgneOEv5RveoAD17zk6xBPpriwXjuIDP+JwPiXfw50YKszFwLBplKxodZaQAA=="
+ }
+}

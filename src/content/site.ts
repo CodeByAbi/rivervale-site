@@ -1,0 +1,225 @@
+// Single source of truth for site copy and config. Image ids are keys of src/generated/images.json.
+// Rules: only claim what is visible in photos; null contact => button hidden (see CLAUDE.md).
+
+export type ImageId = string;
+
+export const site = {
+  name: "Rivervale Shared House",
+  suburb: "Rivervale, WA 6103",
+  checkIn: "From 3 PM",
+  checkOut: "By 10 AM",
+
+  // Contacts: owner to supply. null hides the button; never print placeholders.
+  contacts: {
+    whatsappUrl: null as string | null,
+    email: null as string | null,
+    phone: null as string | null,
+    airbnbUrl: null as string | null, // null => no Airbnb button in hero/CTA; "link pending" state only in dev/component docs
+  },
+
+  // ONE field controls the hero photo. DECIDED by owner: candidate A (kitchen). B/C kept only for a quick re-test.
+  hero: {
+    image: "common-areas/04-kitchen" as ImageId, // candidate A, locked
+    objectPosition: "50% 70%",
+    candidates: {
+      A: "common-areas/04-kitchen",
+      B: "common-areas/01-living-fireplace", // crop so the TV is not dominant; remote/newspaper still in frame
+      C: "common-areas/06-dining-warm",
+    } as Record<string, ImageId>,
+    eyebrow: "Rivervale, Western Australia",
+    title: "A shared house in Rivervale.",
+    sub: "Private bedrooms, a shared kitchen and living room, short stays.",
+    primaryCta: "Message us", // WhatsApp; hidden when whatsappUrl is null
+    secondaryCta: "See the rooms", // scrolls to #rooms
+  },
+
+  intro: {
+    // Window + second sofa. Crop box (fractions of the 3:4 photo): x .40-1.00, y .30-.86; mobile x .30-1.00, y .33-.80.
+    image: "common-areas/10-second-lounge-window" as ImageId,
+    objectPosition: "75% 55%",
+    title: "Your own room. The rest of the house is shared.",
+    body: [
+      "Each bedroom is private. The kitchen, living room, dining area and laundry are shared with other guests.",
+      "The living room has a fireplace and a wall-mounted TV; the kitchen has a gas cooktop and a dishwasher.",
+    ],
+  },
+
+  // Replaces the 6-row text list: 3 detail photos in an asymmetric grid (large + 2 stacked, right column offset 96px) + one line.
+  facilities: {
+    eyebrow: "Facilities",
+    title: "What the house has.",
+    body: "Ask us if there is something specific you need.",
+    tiles: [
+      { size: "large", image: "common-areas/04-kitchen" as ImageId, crop: [0, 0.2, 1, 0.8], title: "Kitchen", caption: "Island benchtop, gas cooktop and dishwasher." },
+      { size: "small", image: "common-areas/02-living-window" as ImageId, crop: [0, 0.1, 1, 0.9], title: "Living room", caption: "Leather sofas and a stacked-stone fireplace." },
+      // TODO(owner): confirm dining chair count, then recount from photos. Photos show more than four chairs in places.
+      { size: "small", image: "common-areas/06-dining-warm" as ImageId, crop: [0, 0.25, 1, 0.75], title: "Dining", caption: "A glass dining table." },
+    ],
+    // Facts without a photo of their own, folded into one line.
+    also: "Also: laundry with washer and dryer, wall-mounted air con in the living room and Room 4, and a bathroom with bath, shower and vanity.",
+  },
+
+  // One section replaces the old "Stay details" + "Location": facts left, click-to-load map right (desktop); stacked on mobile.
+  planYourStay: {
+    title: "Plan your stay.",
+    body: "Check-in from 3 PM, check-out by 10 AM. If your travel times don’t line up, message us before you book.",
+    facts: [
+      { label: "Check-in", value: "From 3 PM" },
+      { label: "Check-out", value: "By 10 AM" },
+      { label: "Suburb", value: "Rivervale, WA 6103" },
+      { label: "Booking", value: "Message us" },
+    ],
+    map: { title: "Rivervale", buttonDesktop: "Show map", note: "Map loads on click. Suburb-level only.", noteTouch: "Map loads on tap. Suburb-level only." },
+  },
+
+  cta: {
+    title: "Ask about a room.",
+    body: "Message us with your dates and any questions.",
+  },
+} as const;
+
+// ---- Behaviour config (P2). Motion values must stay within CLAUDE.md: ease cubic-bezier(.22,1,.36,1), 0.5/0.8/1.2s only. ----
+export const ui = {
+  // Desktop nav: transparent over the hero, solid paper + hairline once the hero is passed. No hide-on-scroll.
+  nav: { solidAfter: "hero-bottom-minus-nav", navHeight: 88, fadeSeconds: 0.5 },
+  // Mobile sticky bar: "Message us" slides up after the hero leaves the viewport. Needs contacts.whatsappUrl.
+  stickyBar: { enabled: true, showAfter: "hero-bottom", slideSeconds: 0.5, hideWhen: ["menu-open", "lightbox-open"], safeArea: "padding-bottom: max(12px, env(safe-area-inset-bottom))" },
+  // Mobile room rail: 280px tiles, 12px gap, 20px side padding => next tile peeks 78px. Scroll-snap, dots + "n / 5".
+  roomRail: { tileWidth: 280, gap: 12, sidePadding: 20, snap: "x mandatory", indicator: "dots-and-count" },
+} as const;
+
+type Contacts = typeof site.contacts;
+export type Actions = {
+  hasPrimary: boolean; // WhatsApp present
+  hasAnyContact: boolean; // any of whatsapp/email/phone/airbnb present
+  primary: { label: string; href: string } | null; // hero primary (Message us)
+  secondary: { label: string; href: string }; // See the rooms, always renders
+  airbnb: { label: string; href: string } | null; // null => no Airbnb button
+  stickyBar: boolean; // render the mobile bar only when WhatsApp exists
+  navContact: boolean; // nav "Contact" button only when something to contact
+};
+
+// One place that decides what renders when contacts are null (Figma: "Empty contacts state").
+export function actions(c: Contacts = site.contacts): Actions {
+  const wa = c.whatsappUrl, mail = c.email, tel = c.phone, bnb = c.airbnbUrl;
+  const hasPrimary = !!wa;
+  return {
+    hasPrimary,
+    hasAnyContact: !!(wa || mail || tel || bnb),
+    primary: wa ? { label: site.hero.primaryCta, href: wa } : null,
+    secondary: { label: site.hero.secondaryCta, href: "#rooms" },
+    airbnb: bnb ? { label: "View on Airbnb", href: bnb } : null,
+    stickyBar: ui.stickyBar.enabled && hasPrimary,
+    navContact: !!(wa || mail || tel),
+  };
+}
+
+// CTA block copy changes when there is nothing to contact yet, so it never shows an empty gap.
+export const ctaCopy = (c: Contacts = site.contacts) =>
+  actions(c).hasAnyContact
+    ? { body: site.cta.body, rooms: false }
+    : { body: "Booking details are on the way. Browse the rooms in the meantime.", rooms: true };
+
+export type Room = {
+  slug: string;
+  title: string;
+  cover: ImageId;
+  coverPosition: string; // object-position, keeps the bed in a 4:5 tile crop
+  tileNote: string;
+  description: string;
+  bed: string | null; // owner-confirmed bed size; null => RoomTile "Bed" line and the room-page fact are not rendered
+  gallery: { id: ImageId; order: number }[]; // explicit order: best wide first, then detail (not filename order)
+};
+
+const g = (...ids: ImageId[]) => ids.map((id, i) => ({ id, order: i + 1 }));
+
+export const rooms: Room[] = [
+  {
+    slug: "common-areas",
+    title: "Common areas",
+    cover: "common-areas/04-kitchen",
+    coverPosition: "50% 50%",
+    tileNote: "Kitchen, living, dining and laundry.",
+    description:
+      "The kitchen has a stone island benchtop, gas cooktop and dishwasher, and opens onto the dining table and living room. A second lounge sits off the hallway, with the laundry beside it.",
+    bed: null,
+    gallery: g(
+      "common-areas/04-kitchen",
+      "common-areas/02-living-window",
+      "common-areas/06-dining-warm",
+      "common-areas/09-second-lounge",
+      "common-areas/08-hallway",
+      "common-areas/11-laundry",
+    ),
+  },
+  {
+    slug: "room-1",
+    title: "Room 1",
+    cover: "room-1/01-bedroom-lamps",
+    coverPosition: "50% 65%",
+    tileNote: "Pendant lamps either side of the bed.",
+    description:
+      "A bed with a dark headboard sits under draped curtains, with a pendant lamp on each side. A bathroom in the house has a bath with shower, a vanity and a toilet.",
+    bed: null,
+    gallery: g(
+      "room-1/02-bedroom",
+      "room-1/03-bedroom-wide",
+      "room-1/04-bathroom-vanity",
+      "room-1/05-bathroom-toilet",
+      "room-1/06-bathroom-shower",
+      "room-1/10-bathtub",
+    ),
+  },
+  {
+    slug: "room-2",
+    title: "Room 2",
+    cover: "room-2/01-bedroom",
+    coverPosition: "50% 70%",
+    tileNote: "Floral curtains and matching bedside lamps.",
+    description:
+      "A bed with a pink patterned quilt and faux-fur cushion, matching bedside tables and lamps, and floral curtains. A TV is mounted on the wall opposite.",
+    bed: null,
+    gallery: g(
+      "room-2/04-bedroom-wide",
+      "room-2/02-bed-detail",
+      "room-2/03-bed-angle",
+      "room-2/05-cushions",
+      "room-2/06-door-tv",
+      "room-2/07-tv",
+    ),
+  },
+  {
+    slug: "room-4",
+    title: "Room 4",
+    cover: "room-4/01-bedroom",
+    coverPosition: "50% 70%",
+    tileNote: "Two windows and a split-system air conditioner.",
+    description:
+      "A bed with a grey quilted cover and mustard cushions between two windows with timber-look blinds. There is a split-system air conditioner, a floor lamp, a clothes rack and a wall-mounted TV.",
+    bed: null,
+    gallery: g(
+      "room-4/03-bedroom-long",
+      "room-4/02-bedroom-close",
+      "room-4/04-cushions",
+      "room-4/05-door-rack",
+      "room-4/06-rack-tv",
+    ),
+  },
+  {
+    slug: "room-6",
+    title: "Room 6",
+    cover: "room-6/01-bedroom-wide",
+    coverPosition: "30% 70%",
+    tileNote: "Black metal bedhead, side table and wardrobe.",
+    description:
+      "A bed with a black metal bedhead and charcoal lattice quilt, a pale timber side table and a double-door wardrobe. A TV sits on a white cube shelf.",
+    bed: null,
+    gallery: g(
+      "room-6/02-bedroom",
+      "room-6/03-bedroom-angle",
+      "room-6/04-bed-detail",
+      "room-6/05-tv-shelf",
+      "room-6/06-wardrobe",
+    ),
+  },
+];
