@@ -7,13 +7,23 @@ import path from "node:path";
 const STRINGS = [
   "Draft. To be reviewed before launch",
   "Contact details will be added before launch",
-  "Menon",
-  "Trevor",
-  "CozyMenon",
-  "CodeByAbi",
-  "IMG-2026",
   "lorem ipsum",
 ];
+
+// Private terms (owner/company/raw filenames) live in the gitignored, vercelignored `.denylist`, one per line.
+// Local: missing file is an error. Vercel: visible warning, built-in checks still run.
+let privateTerms = [];
+try {
+  privateTerms = (await readFile(".denylist", "utf8")).split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#"));
+  STRINGS.push(...privateTerms);
+} catch {
+  const msg = "no .denylist file: private-term checks SKIPPED (built-in strings and patterns only)";
+  if (process.env.VERCEL) console.warn(`\n!!! DENYLIST WARNING: ${msg} !!!\n`);
+  else {
+    console.error(`DENYLIST FAIL: ${msg}. Create .denylist (one term per line).`);
+    process.exit(1);
+  }
+}
 const PATTERNS = [
   [/(?:\+?61|\b0)[\s-]?4\d{2}[\s-]?\d{3}[\s-]?\d{3}\b/, "AU mobile number"],
   [/(?:\+\d{1,3}[\s-]?)?\(?\d{2,4}\)?[\s-]\d{3,4}[\s-]\d{3,4}\b/, "phone-like number"],
@@ -51,6 +61,18 @@ for (const root of ROOTS)
 if (process.argv.includes("--history")) {
   const names = execFileSync("git", ["log", "--all", "--name-only", "--pretty=format:"], { encoding: "utf8", maxBuffer: 1 << 28 })
     .split("\n").filter((n) => /^asset\//.test(n));
+  for (const t of privateTerms) {
+    // -F fixed string, -i, -I skip binary; searches every commit's tree content and every commit message.
+    const out = execFileSync("git", ["log", "--all", "-i", "-F", `--grep=${t}`, "--format=%h"], { encoding: "utf8" }).trim();
+    if (out) hits.push(`git history: commit message contains private term "${t}"`);
+    const revs = execFileSync("git", ["rev-list", "--all"], { encoding: "utf8" }).split("\n").filter(Boolean);
+    if (revs.length) {
+      try {
+        const g = execFileSync("git", ["grep", "-l", "-i", "-I", "-F", "-e", t, ...revs, "--", ".", ":!scripts/denylist-check.mjs"], { encoding: "utf8", maxBuffer: 1 << 28 });
+        if (g.trim()) hits.push(`git history: tracked content contains private term "${t}" (${g.trim().split("\n").length} file(s))`);
+      } catch { /* exit 1 = no match */ }
+    }
+  }
   if (names.length) hits.push(`git history contains ${new Set(names).size} raw asset/ files (owner decision: rewrite history or keep repo private)`);
 }
 
