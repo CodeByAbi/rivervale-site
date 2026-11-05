@@ -2,7 +2,7 @@ import { FactRow } from "@/components/ui/FactRow";
 import { site } from "@/content/site";
 import { MapFrame } from "./MapFrame";
 
-// Figma: Plan your stay (27:1952 / 27:1974). Desktop: heading + body + 4 fact rows left (472), click-to-load map right (752x520), vertically centred.
+// Figma: Plan your stay (27:1952 / 27:1974). Desktop: heading + body + 4 fact rows left (472), map right (752x520), vertically centred.
 // Stacked below 1200 (no tablet frame in Figma).
 export function PlanYourStay() {
   const p = site.planYourStay;
