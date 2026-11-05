@@ -36,3 +36,14 @@ _private/
 # local visual-diff refs
 .figma-ref/
 .playwright-mcp/
+
+# internal / raw (local only)
+figma-assets-graded/
+CLAUDE.md
+AGENTS.md
+PLAN.md
+DECISIONS.md
+PROGRESS.md
+DESIGN_HANDOFF.md
+CONTENT_TODO.md
+ASSET_REPORT.md

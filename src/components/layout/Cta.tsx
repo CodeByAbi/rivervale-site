@@ -12,7 +12,6 @@ export function Cta() {
     <section aria-labelledby="cta-title" className="bg-ink text-paper">
       <div className="shell flex flex-col gap-8 py-16 md:py-30 xl:flex-row xl:items-end xl:gap-16">
         <div data-reveal="cta" className="flex max-w-[736px] flex-col gap-5">
-          <p className="text-label uppercase text-brass">{c.eyebrow}</p>
           {/* TODO(refactor): 88px (Figma desktop) is only drawn at 1440; 72px below 1200 is a stand-in. */}
           <h2 id="cta-title" className="font-display text-h2-m md:text-h2 xl:text-cta">
             {c.title}

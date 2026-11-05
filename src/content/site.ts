@@ -10,8 +10,9 @@ export const site = {
   checkOut: "By 10 AM",
 
   // Contacts: owner to supply. null hides the button; never print placeholders.
+  // WhatsApp supplied by the owner. Any new contact value must also be approved in scripts/denylist-check.mjs (APPROVED).
   contacts: {
-    whatsappUrl: null as string | null,
+    whatsappUrl: "https://wa.me/639167078230" as string | null,
     email: null as string | null,
     phone: null as string | null,
     airbnbUrl: null as string | null, // null => no Airbnb button in hero/CTA; "link pending" state only in dev/component docs
@@ -54,7 +55,6 @@ export const site = {
     image: "common-areas/05-dining-lounge" as ImageId,
     crop: [0, 0.03, 1, 0.97] as const, // ~4:5
     cropMobile: [0, 0.2, 1, 0.84] as const, // ~7:6
-    eyebrow: "The house",
     title: "Your own room. The rest of the house is shared.",
     body: [
       "Each bedroom is private. The kitchen, living room, dining area and laundry are shared with other guests.",
@@ -66,8 +66,8 @@ export const site = {
     eyebrow: "Rooms",
     title: "Choose a room.",
     aside: "Common areas and four bedrooms", // desktop only
-    swipeHint: "Swipe to see all five", // mobile rail only
-    tileLink: "View room",
+        pendingNote: "Two more rooms are coming. Ask us about availability.",
+    tileLink: "View room",swipeHint: "Swipe to see all five", // mobile rail only
     wideLink: "View", // label on the full-width Common areas tile (desktop)
   },
 
@@ -77,30 +77,28 @@ export const site = {
     title: "What the house has.",
     body: "Ask us if there is something specific you need.",
     tiles: [
-      { size: "large", image: "common-areas/04-kitchen" as ImageId, crop: [0, 0.2, 1, 0.8], title: "Kitchen", caption: "Island benchtop, gas cooktop and dishwasher." },
-      { size: "small", image: "common-areas/02-living-window" as ImageId, crop: [0, 0.1, 1, 0.9], title: "Living room", caption: "Leather sofas and a stacked-stone fireplace." },
+      { size: "large", image: "common-areas/04-kitchen" as ImageId, crop: [0, 0.2, 1, 0.8], title: "Kitchen", caption: "Cook on the gas cooktop, prep at the island, load the dishwasher." },
+      { size: "small", image: "common-areas/02-living-window" as ImageId, crop: [0, 0.1, 1, 0.9], title: "Living room", caption: "Sink into the leather sofas by the stacked-stone fireplace." },
       // TODO(owner): confirm dining chair count, then recount from photos. Photos show more than four chairs in places.
-      { size: "small", image: "common-areas/06-dining-warm" as ImageId, crop: [0, 0.25, 1, 0.75], title: "Dining", caption: "A glass dining table." },
+      { size: "small", image: "common-areas/06-dining-warm" as ImageId, crop: [0, 0.25, 1, 0.75], title: "Dining", caption: "Eat together at the glass dining table." },
     ],
-    // Facts without a photo of their own, folded into one line.
-    also: "Also: laundry with washer and dryer, wall-mounted air con in the living room and Room 4, and a bathroom with bath, shower and vanity.",
+    // One text line instead of photo tiles.
+    also: "Also: laundry with washer and dryer, bathroom with bath and shower.",
   },
 
-  // One section replaces the old "Stay details" + "Location": facts left, click-to-load map right (desktop); stacked on mobile.
+  // One section replaces the old "Stay details" + "Location": facts left, map right (desktop); stacked on mobile.
   planYourStay: {
     title: "Plan your stay.",
-    body: "Check-in from 3 PM, check-out by 10 AM. If your travel times don’t line up, message us before you book.",
+    body: "If your travel times don’t line up with check-in and check-out, message us before you book.",
     facts: [
       { label: "Check-in", value: "From 3 PM" },
       { label: "Check-out", value: "By 10 AM" },
       { label: "Suburb", value: "Rivervale, WA 6103" },
-      { label: "Booking", value: "Message us" },
     ],
     map: {
       title: "Rivervale",
-      buttonDesktop: "Show map",
-      note: "Map loads on click. Suburb-level only.",
-      noteTouch: "Map loads on tap. Suburb-level only.",
+      button: "Load map",
+      note: "Loads from OpenStreetMap.",
       iframeTitle: "Map of Rivervale, WA 6103",
       // Suburb-level bbox, no marker. TODO(owner): sanity-check the framing; coordinates are approximate for the suburb centre.
       embed: "https://www.openstreetmap.org/export/embed.html?bbox=115.88%2C-31.975%2C115.92%2C-31.94&layer=mapnik",
@@ -110,7 +108,7 @@ export const site = {
   cta: {
     eyebrow: "Get in touch",
     title: "Ask about a room.",
-    body: "Message us with your dates and any questions.",
+    body: "Include your dates and number of guests. Questions welcome.",
   },
 
   // Room pages (/rooms/[slug]). Facts come from planYourStay.facts + the room (see roomFacts()).
@@ -142,7 +140,7 @@ export const site = {
     sections: [
       { title: "What this site collects", body: "This site has no forms, accounts or payments. We do not ask you for personal details here." },
       { title: "When you contact us", body: "If you message, email or call us, we use what you send only to answer you and arrange your stay. We do not sell or share it." },
-      { title: "Maps", body: "The map loads only when you choose to open it. The map provider may then set its own cookies." },
+      { title: "Maps", body: "The map is loaded from OpenStreetMap when you open the page. The map provider may set its own cookies." },
       { title: "Booking through Airbnb", body: "Bookings made on Airbnb are covered by Airbnb’s own privacy policy." },
       { title: "Questions", body: "Contact us through any of the buttons on this site." },
     ],
@@ -165,9 +163,7 @@ export const site = {
     stayLabel: "Stay", // column is desktop only
     contactLabel: "Contact",
     stay: [
-      { label: "Check-in from 3 PM", href: "/#plan" },
-      { label: "Check-out by 10 AM", href: "/#plan" },
-      { label: "Location", href: "/#plan" },
+      { label: "Plan your stay", href: "/#plan" },
     ],
     privacy: "Privacy",
   },

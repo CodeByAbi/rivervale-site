@@ -5,7 +5,7 @@ import { contactLinks, rooms, site } from "@/content/site";
 // The Contact column lists only what exists and is dropped when empty (Figma "Empty contacts state").
 const col = "flex flex-col gap-3";
 const head = "text-label uppercase text-brass";
-const item = "text-caption";
+const item = "text-caption py-3 -my-3"; // 44px hit area without moving the layout
 
 export function Footer({ reserveBar }: { reserveBar?: boolean }) {
   const contacts = contactLinks();
@@ -50,7 +50,7 @@ export function Footer({ reserveBar }: { reserveBar?: boolean }) {
         </div>
         <div className="flex flex-col gap-2 border-t border-hairline-on-ink pt-6 md:flex-row md:justify-between md:gap-6">
           <p className="text-caption">© {site.name}</p>
-          <Link href="/privacy" className="text-caption">
+          <Link href="/privacy" className="text-caption py-3 -my-3 self-start">
             {f.privacy}
           </Link>
         </div>

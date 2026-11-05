@@ -3,25 +3,27 @@ import assert from "node:assert/strict";
 import { staggerDelay } from "../src/lib/reveal.ts";
 import { actions, captionFromAlt, contactLinks, ctaCopy, getRoom, roomFacts, roomNeighbours, roomPhotoIds, rooms, site } from "../src/content/site.ts";
 
-const none = actions();
+// The null-contact states are tested against explicit nulls, not site.contacts, so filling in real contacts never breaks this check.
+const nullContacts = { whatsappUrl: null, email: null, phone: null, airbnbUrl: null };
+const none = actions(nullContacts);
 assert.equal(none.primary, null, "no WhatsApp => no Message us");
 assert.equal(none.airbnb, null, "no Airbnb URL => no Airbnb button");
 assert.equal(none.stickyBar, false, "no WhatsApp => no sticky bar");
 assert.equal(none.navContact, false, "nothing to contact => no nav Contact");
 assert.equal(none.secondary.href, "/#rooms");
 assert.equal(none.contactHref, null);
-assert.equal(contactLinks().length, 0);
-assert.equal(ctaCopy().rooms, true);
+assert.equal(contactLinks(nullContacts).length, 0);
+assert.equal(ctaCopy(nullContacts).rooms, true);
 
-const wa = actions({ ...site.contacts, whatsappUrl: "https://example.invalid/wa" });
+const wa = actions({ ...nullContacts, whatsappUrl: "https://example.invalid/wa" });
 assert.equal(wa.primary?.label, "Message us");
 assert.equal(wa.stickyBar, true);
 assert.equal(wa.navContact, true);
 assert.equal(wa.contactHref, "https://example.invalid/wa");
-assert.equal(contactLinks({ ...site.contacts, email: "a@b.invalid" })[0].href, "mailto:a@b.invalid");
+assert.equal(contactLinks({ ...nullContacts, email: "a@b.invalid" })[0].href, "mailto:a@b.invalid");
 assert.equal(wa.airbnb, null, "Airbnb stays hidden until its own URL is set");
 
-const bnb = actions({ ...site.contacts, airbnbUrl: "https://example.invalid/bnb" });
+const bnb = actions({ ...nullContacts, airbnbUrl: "https://example.invalid/bnb" });
 assert.equal(bnb.airbnb?.label, "View on Airbnb");
 assert.equal(bnb.navContact, false, "Airbnb alone does not create a Contact button");
 // Room helpers: wrap-around neighbours, optional bed fact, Suburb swap.

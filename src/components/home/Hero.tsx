@@ -15,7 +15,7 @@ export function Hero() {
       <Photo id={h.image} sizes="100vw" aspect={null} square priority position={h.objectPosition} className="hero-clip absolute inset-0 -z-20" imgClassName="hero-zoom" />
       <div aria-hidden="true" className="hero-scrim-m absolute inset-0 -z-10 md:hidden" />
       <div aria-hidden="true" className="hero-scrim-d absolute inset-0 -z-10 hidden md:block" />
-      <div aria-hidden="true" className="hero-scrim-nav absolute inset-x-0 top-0 -z-10 hidden h-[180px] md:block" />
+      <div aria-hidden="true" className="hero-scrim-nav absolute inset-x-0 top-0 -z-10 hidden h-[200px] md:block" />
       <div className="shell w-full pb-10 md:pb-24">
         <div className="flex max-w-[872px] flex-col gap-5 md:gap-7">
           <p className="hero-rise-eyebrow text-label uppercase">{h.eyebrow}</p>
