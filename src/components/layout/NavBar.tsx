@@ -32,13 +32,13 @@ export function NavBar({ tone, solidOffset, name, links, contact, menu }: Props)
       )}
     >
       <div className="shell flex h-full items-center justify-between gap-8">
-        <Link href="/" aria-label={`${name.join(" ")}, home`} className="flex items-baseline gap-2 font-display text-wordmark-m md:text-wordmark">
+        <Link href="/" aria-label={`${name.join(" ")}, home`} className="-my-3 flex items-baseline gap-2 py-3 font-display text-wordmark-m md:text-wordmark">
           <span>{name[0]}</span>
           <em className={cx("transition-colors duration-500 ease-out-expo", solid && "text-stone")}>{name[1]}</em>
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-9 md:flex">
           {links.map((l) => (
-            <Link key={l.label} href={l.href} className="text-nav">
+            <Link key={l.label} href={l.href} className="-my-4 py-4 text-nav">
               {l.label}
             </Link>
           ))}
