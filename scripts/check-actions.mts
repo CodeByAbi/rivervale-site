@@ -1,13 +1,13 @@
 // Self-check for the null-contact states. Run: node --experimental-strip-types scripts/check-actions.mts
 import assert from "node:assert/strict";
-import { actions, contactLinks, ctaCopy, site } from "../src/content/site.ts";
+import { actions, contactLinks, ctaCopy, getRoom, roomFacts, roomNeighbours, roomPhotoIds, rooms, site } from "../src/content/site.ts";
 
 const none = actions();
 assert.equal(none.primary, null, "no WhatsApp => no Message us");
 assert.equal(none.airbnb, null, "no Airbnb URL => no Airbnb button");
 assert.equal(none.stickyBar, false, "no WhatsApp => no sticky bar");
 assert.equal(none.navContact, false, "nothing to contact => no nav Contact");
-assert.equal(none.secondary.href, "#rooms");
+assert.equal(none.secondary.href, "/#rooms");
 assert.equal(none.contactHref, null);
 assert.equal(contactLinks().length, 0);
 assert.equal(ctaCopy().rooms, true);
@@ -23,4 +23,26 @@ assert.equal(wa.airbnb, null, "Airbnb stays hidden until its own URL is set");
 const bnb = actions({ ...site.contacts, airbnbUrl: "https://example.invalid/bnb" });
 assert.equal(bnb.airbnb?.label, "View on Airbnb");
 assert.equal(bnb.navContact, false, "Airbnb alone does not create a Contact button");
+// Room helpers: wrap-around neighbours, optional bed fact, Suburb swap.
+const slugs = rooms.map((r) => r.slug);
+assert.equal(roomNeighbours(slugs[0]).prev.slug, slugs.at(-1), "first room wraps back to the last");
+assert.equal(roomNeighbours(slugs.at(-1)!).next.slug, slugs[0], "last room wraps forward to the first");
+assert.equal(roomNeighbours("room-2").prev.slug, "room-1");
+const [common, r1] = rooms;
+assert.equal(roomFacts(r1).some((f) => f.label === "Bed"), false, "bed null => no Bed fact");
+assert.equal(roomFacts({ ...r1, bed: "Queen" })[0].label, "Bed");
+assert.equal(roomFacts(r1).length, 4);
+assert.equal(roomFacts(common).some((f) => f.label === "Suburb"), false, "Common areas swaps Suburb for Shared");
+assert.equal(roomFacts(common).length, 4);
+assert.equal(getRoom("nope"), undefined);
+
+// Lightbox order: cover first, then grid order, then the rest of the folder by filename; no duplicates, nothing outside the folder.
+const folder1 = ["room-1/10-bathtub", "room-1/09-bathroom-mirror", "room-1/01-bedroom-lamps", "room-1/02-bedroom", "room-1/03-bedroom-wide", "room-1/04-bathroom-vanity", "room-1/05-bathroom-toilet", "room-1/06-bathroom-shower"];
+const ids1 = roomPhotoIds(r1, folder1);
+assert.equal(ids1[0], r1.cover, "page cover leads the lightbox");
+assert.equal(ids1.length, folder1.length, "every folder photo, once");
+assert.equal(new Set(ids1).size, ids1.length);
+assert.deepEqual(ids1.slice(1, 6), r1.gallery.slice(0, 5).map((p) => p.id), "grid order kept after the cover");
+assert.equal(ids1.at(-1), "room-1/09-bathroom-mirror", "photos outside the grid come last, by filename");
+assert.equal(roomPhotoIds(common, ["common-areas/04-kitchen"]).length, 1, "ids missing from the folder are dropped");
 console.log("actions ok");
