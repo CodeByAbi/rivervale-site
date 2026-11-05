@@ -18,6 +18,7 @@ type Props = {
   alt?: string; // override only when a slot needs different wording than the manifest
   className?: string; // wrapper
   imgClassName?: string; // img, e.g. hover scale
+  reveal?: string; // scroll-reveal group (data-reveal, see RevealObserver)
 };
 
 // Exact crop: size the img so the crop box spans the frame width, then pull it into place with margins.
@@ -34,7 +35,7 @@ function cropStyle(crop: Crop, w: number, h: number) {
   };
 }
 
-export function Photo({ id, sizes, aspect = "4 / 5", position, crop, priority, square, alt, className, imgClassName }: Props) {
+export function Photo({ id, sizes, aspect = "4 / 5", position, crop, priority, square, alt, className, imgClassName, reveal }: Props) {
   const m = getImage(id);
   // Full-width crops (site.ts facilities tiles) only choose a vertical focus; cover + object-position does that without margin maths.
   if (crop && crop[0] <= 0.001 && crop[2] >= 0.999) {
@@ -53,6 +54,7 @@ export function Photo({ id, sizes, aspect = "4 / 5", position, crop, priority, s
     <span
       className={cx("block overflow-hidden bg-sand bg-cover", !square && "rounded-image", responsive && "aspect-(--ar) md:aspect-(--ar-md)", className)}
       style={wrapStyle}
+      data-reveal={reveal}
     >
       {/* eslint-disable-next-line @next/next/no-img-element -- images are pre-sized by scripts/process-images.mjs; next/image would drop the srcset (images.unoptimized) */}
       <img
