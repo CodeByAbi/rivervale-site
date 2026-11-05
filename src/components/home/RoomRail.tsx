@@ -5,6 +5,7 @@ import { cx } from "@/lib/cx";
 import { ui } from "@/content/site";
 
 // Mobile room rail (ui.roomRail): scroll-snap, next tile peeks, dots + "n / N" underneath. Children are the already-sized tiles.
+// Dots change width instantly: Motion spec bans animating width, only the colour fades.
 // Position comes from scrollLeft, no IntersectionObserver: one setState per tile change.
 export function RoomRail({ children, label }: { children: ReactNode; label: string }) {
   const count = Children.count(children);
@@ -39,7 +40,7 @@ export function RoomRail({ children, label }: { children: ReactNode; label: stri
           {Array.from({ length: count }, (_, i) => (
             <span
               key={i}
-              className={cx("h-1 rounded-full transition-[width,background-color] duration-500 ease-out-expo", i === active ? "w-6 bg-ink" : "w-2 bg-hairline")}
+              className={cx("h-1 rounded-full transition-colors duration-500 ease-out-expo", i === active ? "w-6 bg-ink" : "w-2 bg-hairline")}
             />
           ))}
         </div>
