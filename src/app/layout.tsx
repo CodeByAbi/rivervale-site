@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Instrument_Serif } from "next/font/google";
+import { RevealObserver } from "@/components/layout/RevealObserver";
+import { RouteFade } from "@/components/layout/RouteFade";
 import "./globals.css";
 
 const geist = Geist({ variable: "--font-geist", subsets: ["latin"], display: "swap" });
@@ -22,7 +24,10 @@ export const viewport: Viewport = { themeColor: "#12182b" };
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en-AU" className={`${geist.variable} ${instrumentSerif.variable}`}>
-      <body>{children}</body>
+      <body>
+        <RouteFade>{children}</RouteFade>
+        <RevealObserver />
+      </body>
     </html>
   );
 }
