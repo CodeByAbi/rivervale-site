@@ -9,7 +9,6 @@ export function Intro() {
     <section id="house" className="bg-paper py-20 text-ink md:py-40">
       <div className="shell flex flex-col gap-6 xl:flex-row xl:items-end xl:justify-between xl:gap-16">
         <div data-reveal="intro" className="flex flex-col gap-6 md:gap-8 xl:max-w-[760px] xl:flex-1">
-          <p className="text-label uppercase text-brass-text">{i.eyebrow}</p>
           <h2 className="font-display text-h2-m md:text-h2">{i.title}</h2>
           <div className="flex max-w-[560px] flex-col gap-6 text-body-m text-stone md:gap-5 md:text-body">
             {i.body.map((p) => (
