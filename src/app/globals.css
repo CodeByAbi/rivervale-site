@@ -55,7 +55,10 @@ body {
   font-size: 17px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  text-wrap: pretty;
 }
+
+p { text-wrap: pretty; }
 
 @media (min-width: 768px) {
   body { font-size: 18px; }
@@ -79,14 +82,19 @@ body {
 /* `touch:` = no hover capability. Tailwind's own `hover:` already only fires under (hover: hover). */
 @custom-variant touch (@media (hover: none));
 
-/* Desktop hero scrims (Figma): bottom 0 -> 6% (mid) -> 78%, left 38% -> 0 across the left half, top 180px nav scrim 40% -> 0. */
+/* Desktop hero scrims (Figma): bottom 0 -> 6% (mid) -> 78%, left 38% -> 0 across the left half, top 200px nav scrim 75% -> 60% -> 0 (nav links over the pale ceiling measured 3.1-3.4:1; this holds white text at 4.5:1+). */
 .hero-scrim-d {
   background-image:
     linear-gradient(to bottom, transparent 0%, color-mix(in srgb, var(--color-scrim) 6%, transparent) 50%, color-mix(in srgb, var(--color-scrim) 78%, transparent) 100%),
     linear-gradient(to right, color-mix(in srgb, var(--color-scrim) 38%, transparent) 0%, transparent 50%);
 }
 .hero-scrim-nav {
-  background-image: linear-gradient(to bottom, color-mix(in srgb, var(--color-scrim) 40%, transparent), transparent);
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--color-scrim) 75%, transparent) 0%,
+    color-mix(in srgb, var(--color-scrim) 60%, transparent) 40%,
+    transparent 100%
+  );
 }
 
 /* Mobile hero scrim: 5 stops, too many for from/via/to utilities. Figma stops 0 / 15 / 35 / 55 / 100%. */
