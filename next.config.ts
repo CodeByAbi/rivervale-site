@@ -2,9 +2,10 @@ import type { NextConfig } from "next";
 
 // Static CSP (no nonce) keeps every route statically prerendered.
 // ponytail: script-src 'unsafe-inline' needed for Next inline bootstrap; move to nonce/hash CSP if pages go dynamic.
+const dev = process.env.NODE_ENV !== "production"; // React dev mode needs eval for callstack reconstruction; never in prod
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
+  `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",

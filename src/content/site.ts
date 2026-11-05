@@ -20,7 +20,7 @@ export const site = {
   contactLabels: { whatsapp: "WhatsApp", email: "Email", phone: "Call", airbnb: "View on Airbnb" },
 
   nav: {
-    // Figma main frames say "Stay details" / "Location"; the later empty-contacts frame says "Plan your stay" (the merged section). Using the later one.
+    // Owner confirmed "Plan your stay" (the merged Stay details + Location section). Figma's mobile menu lists those as two items; merged here too.
     links: [
       { label: "Rooms", href: "/#rooms" },
       { label: "The house", href: "/#house" },
@@ -28,11 +28,13 @@ export const site = {
     ],
     contact: "Contact",
     menu: "Menu",
+    menuClose: "Close",
+    menuHome: "Home", // first item of the mobile menu; the rest are the rooms, then Plan your stay
   },
 
-  // ONE field controls the hero photo. DECIDED by owner: candidate A (kitchen). B/C kept only for a quick re-test.
+  // ONE field controls the hero photo. Lead switched to candidate B (living room + fireplace). A/C kept only for a quick re-test.
   hero: {
-    image: "common-areas/04-kitchen" as ImageId, // candidate A, locked
+    image: "common-areas/01-living-fireplace" as ImageId, // candidate B
     objectPosition: "50% 38%", // Figma places the 1440x1920 photo at y -384 in the 900px frame => 384/1020
     candidates: {
       A: "common-areas/04-kitchen",
@@ -47,10 +49,10 @@ export const site = {
   },
 
   intro: {
-    // Window + second sofa, no floor lamp. Crop boxes are fractions of the 3:4 photo: [x0, y0, x1, y1].
-    image: "common-areas/10-second-lounge-window" as ImageId,
-    crop: [0.4, 0.3, 1, 0.86] as const,
-    cropMobile: [0.3, 0.33, 1, 0.8] as const,
+    // Dining table + sofa. Crop boxes are fractions of the 3:4 photo: [x0, y0, x1, y1]. Near-full-frame to keep resolution; tune after visual check.
+    image: "common-areas/05-dining-lounge" as ImageId,
+    crop: [0, 0.03, 1, 0.97] as const, // ~4:5
+    cropMobile: [0, 0.2, 1, 0.84] as const, // ~7:6
     eyebrow: "The house",
     title: "Your own room. The rest of the house is shared.",
     body: [
@@ -110,6 +112,50 @@ export const site = {
     body: "Message us with your dates and any questions.",
   },
 
+  // Room pages (/rooms/[slug]). Facts come from planYourStay.facts + the room (see roomFacts()).
+  roomPage: {
+    breadcrumbRoot: "Rooms",
+    ask: "Ask about this room", // primary button; hidden when there is nothing to contact
+    photosTitle: "Photos",
+    photoCount: (n: number) => `${n} photos`,
+    enlargeHint: "select to enlarge", // desktop only, after the count
+    viewAll: "View all photos", // desktop
+    viewAllCount: (n: number) => `View all ${n} photos`, // mobile
+    previous: "Previous",
+    next: "Next",
+  },
+
+  // Lightbox (Figma Utility page). Opens on every photo in the room's folder, not just the grid (owner decision).
+  lightbox: {
+    close: "Close",
+    prev: "Previous photo",
+    next: "Next photo",
+    hintKeys: "Arrow keys to move  ·  Esc to close",
+    hintTouch: "Swipe left or right  ·  swipe down to close",
+  },
+
+  // Privacy page copy is Figma's, still needs owner/legal review (see CONTENT_TODO.md).
+  // Figma placeholder notes are left out on purpose (CLAUDE.md).
+  privacy: {
+    title: "Privacy",
+    sections: [
+      { title: "What this site collects", body: "This site has no forms, accounts or payments. We do not ask you for personal details here." },
+      { title: "When you contact us", body: "If you message, email or call us, we use what you send only to answer you and arrange your stay. We do not sell or share it." },
+      { title: "Maps", body: "The map loads only when you choose to open it. The map provider may then set its own cookies." },
+      { title: "Booking through Airbnb", body: "Bookings made on Airbnb are covered by Airbnb’s own privacy policy." },
+      { title: "Questions", body: "Contact us through any of the buttons on this site." },
+    ],
+  },
+
+  notFound: {
+    eyebrow: "Page not found",
+    title: "This room doesn’t exist.",
+    body: "The link may be old, or the address mistyped. The rooms that do exist are one click away.",
+    rooms: "See the rooms",
+    home: "Back to home",
+    image: "common-areas/08-hallway" as ImageId,
+  },
+
   footer: {
     tagline: "Short stays in Rivervale, WA 6103.",
     roomsLabel: "Rooms",
@@ -165,7 +211,7 @@ export function actions(c: Contacts = site.contacts): Actions {
     hasPrimary,
     hasAnyContact: !!(wa || mail || tel || bnb),
     primary: wa ? { label: site.hero.primaryCta, href: wa } : null,
-    secondary: { label: site.hero.secondaryCta, href: "#rooms" },
+    secondary: { label: site.hero.secondaryCta, href: "/#rooms" }, // "/#" so it also works from room pages (CTA block)
     airbnb: bnb ? { label: "View on Airbnb", href: bnb } : null,
     stickyBar: ui.stickyBar.enabled && hasPrimary,
     navContact: !!(wa || mail || tel),
@@ -183,10 +229,12 @@ export type Room = {
   slug: string;
   title: string;
   cover: ImageId;
+  pageCover: ImageId | null; // room-page cover when it differs from the Home tile photo (Figma: Common areas); null => cover
   coverPosition: string; // object-position, keeps the bed in a 4:5 tile crop
   tileNote: string;
   description: string;
   bed: string | null; // owner-confirmed bed size; null => RoomTile "Bed" line and the room-page fact are not rendered
+  locationFact: { label: string; value: string } | null; // replaces the default "Suburb" fact on this room's page (Figma: Common areas shows "Shared"); null => default
   gallery: { id: ImageId; order: number }[]; // explicit order: best wide first, then detail (not filename order)
 };
 
@@ -197,8 +245,10 @@ export const rooms: Room[] = [
     slug: "common-areas",
     title: "Common areas",
     cover: "common-areas/04-kitchen",
+    pageCover: "common-areas/01-living-fireplace",
     coverPosition: "50% 50%",
     tileNote: "Kitchen, living, dining and laundry.",
+    locationFact: { label: "Shared", value: "Kitchen, living, laundry" },
     description:
       "The kitchen has a stone island benchtop, gas cooktop and dishwasher, and opens onto the dining table and living room. A second lounge sits off the hallway, with the laundry beside it.",
     bed: null,
@@ -215,8 +265,10 @@ export const rooms: Room[] = [
     slug: "room-1",
     title: "Room 1",
     cover: "room-1/01-bedroom-lamps",
+    pageCover: null,
     coverPosition: "50% 65%",
     tileNote: "Pendant lamps either side of the bed.",
+    locationFact: null,
     description:
       "A bed with a dark headboard sits under draped curtains, with a pendant lamp on each side. A bathroom in the house has a bath with shower, a vanity and a toilet.",
     bed: null,
@@ -233,8 +285,10 @@ export const rooms: Room[] = [
     slug: "room-2",
     title: "Room 2",
     cover: "room-2/01-bedroom",
+    pageCover: null,
     coverPosition: "50% 70%",
     tileNote: "Floral curtains and matching bedside lamps.",
+    locationFact: null,
     description:
       "A bed with a pink patterned quilt and faux-fur cushion, matching bedside tables and lamps, and floral curtains. A TV is mounted on the wall opposite.",
     bed: null,
@@ -251,8 +305,10 @@ export const rooms: Room[] = [
     slug: "room-4",
     title: "Room 4",
     cover: "room-4/01-bedroom",
+    pageCover: null,
     coverPosition: "50% 70%",
     tileNote: "Two windows and a split-system air conditioner.",
+    locationFact: null,
     description:
       "A bed with a grey quilted cover and mustard cushions between two windows with timber-look blinds. There is a split-system air conditioner, a floor lamp, a clothes rack and a wall-mounted TV.",
     bed: null,
@@ -268,8 +324,10 @@ export const rooms: Room[] = [
     slug: "room-6",
     title: "Room 6",
     cover: "room-6/01-bedroom-wide",
+    pageCover: null,
     coverPosition: "30% 70%",
     tileNote: "Black metal bedhead, side table and wardrobe.",
+    locationFact: null,
     description:
       "A bed with a black metal bedhead and charcoal lattice quilt, a pale timber side table and a double-door wardrobe. A TV sits on a white cube shelf.",
     bed: null,
@@ -282,3 +340,25 @@ export const rooms: Room[] = [
     ),
   },
 ];
+
+export const getRoom = (slug: string) => rooms.find((r) => r.slug === slug);
+
+// Previous / next wrap around: Common areas <- Room 6 ... Room 6 -> Common areas (Figma).
+export function roomNeighbours(slug: string) {
+  const i = rooms.findIndex((r) => r.slug === slug);
+  return { prev: rooms[(i - 1 + rooms.length) % rooms.length], next: rooms[(i + 1) % rooms.length] };
+}
+
+// Lightbox order for a room: its page cover first, then the grid in gallery order, then every other photo in the room's
+// folder in filename order. `folderIds` = every image id under that room (room slug === image folder name).
+export function roomPhotoIds(room: Room, folderIds: readonly string[]): ImageId[] {
+  const grid = [...room.gallery].sort((a, b) => a.order - b.order).map((p) => p.id);
+  const rest = [...folderIds].sort();
+  return [...new Set([room.pageCover ?? room.cover, ...grid, ...rest])].filter((id) => folderIds.includes(id));
+}
+
+// Fact cells for a room page. Bed only when owner-confirmed; locationFact swaps the Suburb cell.
+export function roomFacts(room: Room): { label: string; value: string }[] {
+  const base = site.planYourStay.facts.map((f) => (f.label === "Suburb" && room.locationFact ? room.locationFact : f));
+  return room.bed ? [{ label: "Bed", value: room.bed }, ...base] : [...base];
+}

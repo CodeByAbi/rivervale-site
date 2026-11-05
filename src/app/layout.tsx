@@ -12,7 +12,7 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "Rivervale Shared House",
+  title: { default: "Rivervale Shared House", template: "%s · Rivervale Shared House" },
   description: "Private bedrooms, a shared kitchen and living room, short stays in Rivervale, WA.",
   robots: { index: false, follow: false, nocache: true },
 };

@@ -5,14 +5,17 @@
   "name": "01-living-fireplace",
   "alt": "Living room with charcoal leather sofas, a grey shag rug, round glass coffee table and a white stone fireplace beneath a wall-mounted TV.",
   "role": "hero-candidate",
-  "width": 1200,
-  "height": 1600,
+  "width": 2400,
+  "height": 3200,
   "widths": [
    480,
    768,
-   1200
+   1200,
+   1536,
+   1920,
+   2400
   ],
-  "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAABQBACdASoQABUAPu1kqU2ppaQiMAgBMB2JZwDMHB5/BHyUBq6rmCVIJKeAAP7Fd3bcR6JSLpLUrS8bXMrOHWgmZyoCtgAcqGZeM8VWTq2aAkVE4PwO3AAA"
+  "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQBACdASoQABUAPu1kq04ppaQiMAgBMB2JZwDMHBrh5k5334KmhJ8dwAD+xXfB5TiN1BF+xwFp5gVNbKw2/9169TKUdTzx5TXGQxSAr2EzaBeN8wduAAAA"
  },
  "common-areas/02-living-window": {
   "id": "common-areas/02-living-window",
@@ -50,14 +53,17 @@
   "name": "04-kitchen",
   "alt": "Kitchen with white stone island benchtop, gas cooktop, dishwasher and pendant lights, window over the sink.",
   "role": "hero-candidate",
-  "width": 1200,
-  "height": 1600,
+  "width": 2400,
+  "height": 3200,
   "widths": [
    480,
    768,
-   1200
+   1200,
+   1536,
+   1920,
+   2400
   ],
-  "blurDataURL": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAACwAwCdASoQABUAPu1mqk4ppaOiMAgBMB2JYwAAWxKApawjRYzpAAD+XZvX8h2k01boC+Jekar4njyQ2DG3+1uXXe5o8/d8mWETl6jgxyB8zAABUcXIu+pWg4cVx5bIX+34K0gAAAA="
+  "blurDataURL": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAACQAwCdASoQABUAPu1kqU2ppaQiMAgBMB2JYwAAWuaCt8JHOkGsAP5dm9fw3paLI8+f45cEbxHec3WK+9rcVvRzS2jz93yZYROXqODHIHzMAAFSn14pPL20TuB+vQ+/r3+CtIAA"
  },
  "common-areas/05-dining-lounge": {
   "id": "common-areas/05-dining-lounge",
@@ -65,14 +71,17 @@
   "name": "05-dining-lounge",
   "alt": "Glass dining table with four black chairs beside a leather sofa, timber-look floor.",
   "role": "gallery",
-  "width": 1200,
-  "height": 1600,
+  "width": 2400,
+  "height": 3200,
   "widths": [
    480,
    768,
-   1200
+   1200,
+   1536,
+   1920,
+   2400
   ],
-  "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAACwAwCdASoQABUALrV2u12jqampiYC0SxgGFAHpUdlzhyA2scC4DADatmyL2L2GI60DDs0EmAnUEvUEcjbkREK/97lsV4nTPrDz+7sl9BgAAA=="
+  "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAACwAwCdASoQABUAPu1krU2ppaSiMAgBMB2JQAAirjT5yWsOd2plAAD4oF5eqI2NlEyJm2KmHMixhY2C1v5j8dwJwodDJQ+RKmMYb3f/cY/e5vq43dhJ1yR9KH4AAA=="
  },
  "common-areas/06-dining-warm": {
   "id": "common-areas/06-dining-warm",

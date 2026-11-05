@@ -21,3 +21,18 @@ Note: with all HOLD items still null, the site renders the empty-contacts state 
 - Rooms section: "Choose a room." / "Common areas and four bedrooms" / "Swipe to see all five".
 - CTA eyebrow "Get in touch". Contact labels WhatsApp / Email / Call.
 - Map embed bbox (site.planYourStay.map.embed) is approximate for the suburb centre; check the framing, no marker.
+
+## Phase 2 additions (room pages)
+- Common areas fact cell: Figma replaces "Suburb" with "Shared: Kitchen, living, laundry" (site.rooms[0].locationFact). Text is Figma's as written; it omits dining. Confirm with owner.
+- Common areas page cover is the living-room photo (site.rooms[0].pageCover), while its Home tile uses the kitchen. Both from Figma.
+- Room page labels: "Ask about this room", "Photos", "Previous", "Next", "Rooms / <room>" breadcrumb (site.roomPage).
+- Lightbox now holds every photo in each room folder (owner decision), so counts are 11 / 10 / 8 / 6 / 7 (Common areas, Room 1, 2, 4, 6). Figma shows 10 / 8 / 11 / 5 / 5 for some; those numbers are not matched on purpose.
+- Bed size: still null for every room, so no "Bed" fact renders (roomFacts adds it automatically once filled).
+
+## Phase 3 additions (utility)
+- Still ON HOLD, owner will fill in later (placeholders stay null, site renders the empty-contacts state): WhatsApp URL, email, phone, Airbnb URL (`site.contacts`); bed size per room (`rooms[].bed`); dining chair count. With contacts null the sticky mobile bar, nav Contact button, menu buttons and footer Contact column are all absent.
+- Mobile menu list: Home, the five rooms, "Plan your stay". Figma lists "Stay details" and "Location" separately; merged to match the nav link the owner confirmed.
+- Lightbox copy (Figma): "Close", "Arrow keys to move  ·  Esc to close", "Swipe left or right  ·  swipe down to close". Photo caption = the photo's alt text from asset-manifest.json, as in Figma.
+- Privacy page (`site.privacy`) is Figma's draft text and still needs owner / legal review. Left out on purpose, per CLAUDE.md: "Draft. To be reviewed before launch." and the sentence "Contact details will be added before launch." (the Questions section ends after "...buttons on this site.").
+- 404 page copy is Figma's ("This room doesn’t exist." etc.) even though the 404 also covers non-room URLs. Owner may want neutral wording.
+- Privacy and 404 have no mobile or tablet frame in Figma: they stack in one column.

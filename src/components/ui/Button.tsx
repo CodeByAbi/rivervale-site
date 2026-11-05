@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { MouseEventHandler, ReactNode } from "react";
 import { cx } from "@/lib/cx";
 
 // Figma: Button (7:164). Style x Tone x State. Hover is CSS, so this stays a server component.
@@ -8,7 +8,7 @@ type Props = {
   variant?: "primary" | "secondary";
   tone?: "light" | "dark";
   href?: string | null;
-  onClick?: () => void; // renders a real <button> (client callers only), e.g. "Show map"
+  onClick?: MouseEventHandler<HTMLButtonElement>; // renders a real <button> (client callers only), e.g. "Show map"
   disabled?: boolean;
   pending?: boolean; // dashed outline; caller passes the label + note as children
   full?: boolean; // full-width (mobile stacks)
