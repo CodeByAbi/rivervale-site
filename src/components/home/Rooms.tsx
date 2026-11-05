@@ -3,7 +3,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { rooms, site, ui } from "@/content/site";
 import { RoomRail } from "./RoomRail";
 
-// Figma: Home Rooms (7:493 desktop, 7:661 mobile). Desktop: heading + aside, full-width Common areas tile (1320x560), then 4 bedroom tiles
+// Figma: Home Rooms (7:493 desktop, 7:661 mobile). Desktop: heading + aside, full-width Common areas tile (two 4:5 photos), then 4 bedroom tiles
 // (4 across; 2 across on tablet). Mobile: horizontal snap rail with all five rooms.
 // `flush` top padding: the Intro section above already supplies the 160/80px.
 export function Rooms() {
@@ -14,7 +14,7 @@ export function Rooms() {
       <div className="shell">
         <div data-reveal="rooms-head" className="flex items-end justify-between gap-6">
           <div>
-            <SectionHeading id="rooms-title" eyebrow={r.eyebrow} title={r.title} />
+            <SectionHeading id="rooms-title" title={r.title} />
             <p className="mt-3 text-caption text-stone md:hidden">
               {r.swipeHint}
               <span aria-hidden="true">{"  →"}</span>
@@ -39,13 +39,14 @@ export function Rooms() {
 
       {/* desktop + tablet */}
       <div className="shell mt-12 hidden flex-col gap-12 md:flex">
-        <RoomTile room={common} linkLabel={r.wideLink} sizes="(min-width:1440px) 1320px, calc(100vw - 80px)" wide reveal="rooms-wide" />
+        <RoomTile room={common} linkLabel={r.wideLink} sizes="(min-width:1440px) 648px, calc(50vw - 52px)" wide second="common-areas/03-fireplace-detail" reveal="rooms-wide" />
         <div className="grid grid-cols-2 gap-6 xl:grid-cols-4">
           {bedrooms.map((room) => (
             <RoomTile key={room.slug} room={room} linkLabel={r.tileLink} sizes="(min-width:1200px) 312px, 50vw" reveal="rooms-tiles" />
           ))}
         </div>
       </div>
+      <p className="shell mt-8 text-caption text-stone">{r.pendingNote}</p>
     </section>
   );
 }
