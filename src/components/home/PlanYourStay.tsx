@@ -10,13 +10,13 @@ export function PlanYourStay() {
     <section id="plan" aria-labelledby="plan-title" className="bg-paper py-20 text-ink md:py-40">
       <div className="shell flex flex-col gap-8 xl:grid xl:grid-cols-[472px_1fr] xl:items-center xl:gap-24">
         <div className="flex flex-col gap-6 md:gap-10">
-          <h2 id="plan-title" className="font-display text-h2-m md:text-h2">
+          <h2 id="plan-title" data-reveal="plan-head" className="font-display text-h2-m md:text-h2">
             {p.title}
           </h2>
-          <p className="text-body-m text-stone md:text-body">{p.body}</p>
-          <FactRow facts={p.facts} variant="list" className="md:-mt-0" />
+          <p data-reveal="plan-head" className="text-body-m text-stone md:text-body">{p.body}</p>
+          <FactRow facts={p.facts} variant="list" className="md:-mt-0" reveal="plan-facts" />
         </div>
-        <MapFrame />
+        <MapFrame reveal="plan-map" />
       </div>
     </section>
   );

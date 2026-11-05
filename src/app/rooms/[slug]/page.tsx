@@ -9,8 +9,8 @@ import { RoomPager } from "@/components/room/RoomPager";
 import { FactRow } from "@/components/ui/FactRow";
 import { getRoom, roomFacts, roomNeighbours, rooms } from "@/content/site";
 
-// Five static pages from site.ts. Anything else is a 404 at request time (dynamicParams = false).
-export const dynamicParams = false;
+// Five static pages from site.ts. Any other slug renders on demand and calls notFound(), which shows this segment's own not-found.tsx
+// (Figma's "This room doesn't exist."). dynamicParams = false would skip it and fall through to the generic 404.
 export const generateStaticParams = () => rooms.map((r) => ({ slug: r.slug }));
 
 export async function generateMetadata({ params }: PageProps<"/rooms/[slug]">): Promise<Metadata> {
@@ -30,7 +30,7 @@ export default async function RoomPage({ params }: PageProps<"/rooms/[slug]">) {
         <RoomHeader room={room} />
         <section aria-label="Stay facts" className="pb-12 md:pb-24">
           <div className="shell">
-            <FactRow facts={roomFacts(room)} />
+            <FactRow facts={roomFacts(room)} reveal="facts" />
           </div>
         </section>
         <RoomGallery room={room} />

@@ -3,30 +3,29 @@ import { Photo } from "./Photo";
 import { cx } from "@/lib/cx";
 import type { Room } from "@/content/site";
 
-// Figma: RoomTile (7:242). Media 4:5. Hover: image 1.00 -> 1.04 over 0.8s, link nudges 8px and turns brass-text over 0.5s.
-// Tailwind v4 `hover:` only fires under (hover: hover), so touch devices skip it. group-focus-visible mirrors it for keyboards.
-// `wide` = the full-width Common areas tile on desktop Home: 1320:560 photo, note and link share one right-aligned line.
-type Props = { room: Room; linkLabel: string; sizes: string; wide?: boolean; className?: string };
+// Figma: RoomTile (7:242). Media 4:5. Hover/focus motion lives in globals.css (.tile-*): image 1.00 -> 1.04 over 0.8s, title and link states over 0.5s,
+// none of it on touch (hover: none) and colour-only under reduced motion.
+// `wide` = the full-width Common areas tile on desktop Home: 1320:560 photo, note and link share one right-aligned line (no arrow).
+type Props = { room: Room; linkLabel: string; sizes: string; wide?: boolean; reveal?: string; className?: string };
 
-const img = "transition-transform duration-800 ease-out-expo group-hover:scale-[1.04] group-focus-visible:scale-[1.04]";
-const nudge = "transition-[color,transform] duration-500 ease-out-expo group-hover:translate-x-2 group-hover:text-brass-text group-focus-visible:translate-x-2 group-focus-visible:text-brass-text";
-
-export function RoomTile({ room, linkLabel, sizes, wide, className }: Props) {
+export function RoomTile({ room, linkLabel, sizes, wide, reveal, className }: Props) {
   return (
-    <Link href={`/rooms/${room.slug}`} className={cx("group flex flex-col gap-4", className)}>
-      <Photo id={room.cover} sizes={sizes} aspect={wide ? "1320 / 560" : "4 / 5"} position={room.coverPosition} imgClassName={img} />
+    <Link href={`/rooms/${room.slug}`} data-reveal={reveal} className={cx("tile flex flex-col gap-4", className)}>
+      <Photo id={room.cover} sizes={sizes} aspect={wide ? "1320 / 560" : "4 / 5"} position={room.coverPosition} imgClassName="tile-img" />
       <span className="flex items-baseline justify-between gap-4">
-        <span className="font-display text-h3 text-ink">{room.title}</span>
+        <span className="tile-title font-display text-h3 text-ink">{room.title}</span>
         {wide ? (
-          <span className={cx("text-caption text-stone", nudge)}>
+          <span className="tile-link text-caption text-stone">
             {room.tileNote.replace(/\.$/, "")}
             {"  ·  "}
             {linkLabel}
           </span>
         ) : (
-          <span className={cx("text-caption text-stone", nudge)}>
+          <span className="tile-link tile-link--arrow text-caption text-stone">
             {linkLabel}
-            <span aria-hidden="true" className="hidden group-hover:inline group-focus-visible:inline">{"  →"}</span>
+            <span aria-hidden="true" className="tile-arrow">
+              →
+            </span>
           </span>
         )}
       </span>

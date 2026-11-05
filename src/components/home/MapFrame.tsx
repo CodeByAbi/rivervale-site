@@ -6,11 +6,11 @@ import { site } from "@/content/site";
 
 // Click-to-load map (privacy: no third-party request until the visitor asks). Frame 752x520 desktop, 350x300 mobile.
 // Suburb-level only: the embed has no marker. frame-src in next.config.ts allows only openstreetmap.org.
-export function MapFrame() {
+export function MapFrame({ reveal }: { reveal?: string }) {
   const [loaded, setLoaded] = useState(false);
   const m = site.planYourStay.map;
   return (
-    <div className="relative flex h-[300px] flex-col items-center justify-center gap-3.5 overflow-hidden rounded-image border border-hairline bg-sand md:h-[520px]">
+    <div data-reveal={reveal} className="relative flex h-[300px] flex-col items-center justify-center gap-3.5 overflow-hidden rounded-image border border-hairline bg-sand md:h-[520px]">
       {loaded ? (
         <iframe
           src={m.embed}

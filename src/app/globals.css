@@ -105,3 +105,59 @@ body {
   outline: 2px solid currentColor;
   outline-offset: 3px;
 }
+
+/* ---- Motion (Figma "Motion spec" 7:1643). Ease --ease-out-expo; durations 0.5 / 0.8 / 1.2s only; transform, opacity, clip-path only. ---- */
+
+/* 01 Hero entrance. Pure CSS (no JS), so a late or failed bundle never leaves the hero hidden. `both` = hidden during the delay, final state after.
+   Delays are the spec's: headline 0.3s (+60ms per line), eyebrow + subline 0.5s, CTAs 0.8s. Pointer events are never touched. */
+@keyframes hero-clip { from { clip-path: inset(12% 8% 12% 8%); } to { clip-path: inset(0); } }
+@keyframes hero-zoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+@keyframes hero-line { from { transform: translateY(105%); } to { transform: translateY(0); } }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.hero-clip { animation: hero-clip 1.2s var(--ease-out-expo) both; }
+.hero-zoom { animation: hero-zoom 1.2s var(--ease-out-expo) both; }
+.hero-line { animation: hero-line 0.8s var(--ease-out-expo) calc(0.3s + var(--i, 0) * 60ms) both; }
+.hero-rise-eyebrow { animation: rise 0.8s var(--ease-out-expo) 0.5s both; }
+.hero-rise-cta { animation: rise 0.5s var(--ease-out-expo) 0.8s both; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-clip, .hero-zoom, .hero-line, .hero-rise-eyebrow, .hero-rise-cta { animation: none; }
+}
+
+/* Route change: opacity only, 0.5s. React <ViewTransition> in app/template.tsx tags the leaving page `route-out` and the arriving one `route-in`.
+   "0.5s out -> in" is read literally: the old page fades out for 0.5s, THEN the new one fades in for 0.5s (--route-in-delay).
+   Set --route-in-delay to 0s for a single 0.5s cross-dissolve instead. */
+:root { --route-in-delay: 0.5s; }
+@keyframes route-fade { from { opacity: 0; } to { opacity: 1; } }
+::view-transition-old(.route-out) { animation: route-fade 0.5s var(--ease-out-expo) both reverse; }
+::view-transition-new(.route-in) { animation: route-fade 0.5s var(--ease-out-expo) var(--route-in-delay) both; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; } /* the browser's own 0.25s root cross-fade is not an allowed duration; the page itself fades above */
+::view-transition { pointer-events: none; } /* clicks during the fade reach the live page */
+
+/* 03 Room tile hover (Figma RoomTile Default/Hover variants). Image scale 1.04 over 0.8s inside the overflow-hidden media frame; title nudges 8px
+   and the link turns brass-text with its arrow fading in, 0.5s. At rest the link sits `--arrow` to the right so the label is flush with the tile edge
+   (Figma default); on hover it slides back as the arrow appears, which is the Figma hover geometry (label start 352 -> 334, arrow ends at 420).
+   Hover only under (hover: hover), so touch never gets it; :focus-visible gets the same state plus a 2px ink outline, offset 4px.
+   Reduced motion: colour change only, no scale or translate, no arrow. */
+.tile { --arrow: 18px; }
+.tile-img { transition: transform 0.8s var(--ease-out-expo); }
+.tile-title { transition: transform 0.5s var(--ease-out-expo); }
+.tile-link { transition: color 0.5s var(--ease-out-expo), transform 0.5s var(--ease-out-expo); }
+.tile-link--arrow { transform: translateX(var(--arrow)); }
+.tile-arrow { display: inline-block; width: var(--arrow); padding-left: 7px; box-sizing: border-box; opacity: 0; transition: opacity 0.5s var(--ease-out-expo); }
+.tile:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 4px; }
+@media (hover: hover) {
+  .tile:hover .tile-link { color: var(--color-brass-text); }
+}
+.tile:focus-visible .tile-link { color: var(--color-brass-text); }
+@media (prefers-reduced-motion: no-preference) {
+  @media (hover: hover) {
+    .tile:hover .tile-img { transform: scale(1.04); }
+    .tile:hover .tile-title { transform: translateX(8px); }
+    .tile:hover .tile-link--arrow { transform: translateX(0); }
+    .tile:hover .tile-arrow { opacity: 1; }
+  }
+  .tile:focus-visible .tile-img { transform: scale(1.04); }
+  .tile:focus-visible .tile-title { transform: translateX(8px); }
+  .tile:focus-visible .tile-link--arrow { transform: translateX(0); }
+  .tile:focus-visible .tile-arrow { opacity: 1; }
+}
