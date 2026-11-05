@@ -7,12 +7,13 @@ const col = "flex flex-col gap-3";
 const head = "text-label uppercase text-brass";
 const item = "text-caption";
 
-export function Footer() {
+export function Footer({ reserveBar }: { reserveBar?: boolean }) {
   const contacts = contactLinks();
   const f = site.footer;
   return (
     <footer className="bg-ink text-paper">
-      <div className="shell flex flex-col gap-10 pt-14 pb-10 md:gap-16 md:pt-24 md:pb-12">
+      {/* reserveBar: the fixed mobile bar (77px) would otherwise cover the last footer row at the end of the page */}
+      <div className={`shell flex flex-col gap-10 pt-14 md:gap-16 md:pt-24 md:pb-12 ${reserveBar ? "pb-28" : "pb-10"}`}>
         <div className="flex flex-col gap-10 xl:flex-row xl:justify-between xl:gap-12">
           <div className="flex flex-col gap-3">
             <p className="font-display text-h2-m md:text-brand">{site.name}</p>
