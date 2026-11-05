@@ -13,7 +13,7 @@ export function StickyBar({ label, href }: { label: string; href: string }) {
     <div
       inert={!passed}
       className={cx(
-        "fixed inset-x-0 bottom-0 z-20 border-t border-hairline bg-paper px-5 pt-3 transition-transform duration-500 ease-out-expo md:hidden",
+        "fixed inset-x-0 bottom-0 z-20 border-t border-hairline bg-paper px-5 pt-3 transition-transform duration-500 ease-out-expo motion-reduce:transition-none md:hidden",
         passed ? "translate-y-0" : "translate-y-full",
       )}
       style={{ paddingBottom: "max(12px, env(safe-area-inset-bottom))" }}
