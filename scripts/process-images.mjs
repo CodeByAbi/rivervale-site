@@ -5,7 +5,8 @@ import { readFile, writeFile, mkdir, rm } from "node:fs/promises";
 import path from "node:path";
 import { existsSync } from "node:fs";
 
-const WIDTHS = [480, 768, 1200, 1536];
+const WIDTHS = [480, 768, 1200, 1536, 1920, 2400];
+const HERO = "common-areas/01-living-fireplace"; // keep in sync with site.hero.image; higher quality for the full-bleed photo
 const src = JSON.parse(await readFile("asset-manifest.json", "utf8"));
 await rm("public/img", { recursive: true, force: true });
 
@@ -22,7 +23,7 @@ for (const m of src) {
   await mkdir(`public/img/${room}`, { recursive: true });
   for (const w of widths) {
     // sharp drops EXIF/ICC/XMP by default (no withMetadata call).
-    await sharp(file).rotate().resize({ width: w }).webp({ quality: 78 }).toFile(`public/img/${room}/${base}-${w}.webp`);
+    await sharp(file).rotate().resize({ width: w }).webp({ quality: `${room}/${base}` === HERO ? 85 : 78 }).toFile(`public/img/${room}/${base}-${w}.webp`);
   }
   const blur = await sharp(file).rotate().resize(16).blur(1).webp({ quality: 40 }).toBuffer();
   const id = `${room}/${base}`;
