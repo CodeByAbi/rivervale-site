@@ -1,9 +1,25 @@
+import { Cta } from "@/components/home/Cta";
+import { Facilities } from "@/components/home/Facilities";
+import { Hero } from "@/components/home/Hero";
+import { Intro } from "@/components/home/Intro";
+import { PlanYourStay } from "@/components/home/PlanYourStay";
+import { Rooms } from "@/components/home/Rooms";
+import { Footer } from "@/components/layout/Footer";
+import { Nav } from "@/components/layout/Nav";
+
 export default function Home() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-ink px-5 text-paper">
-      <h1 className="font-display text-[52px] leading-[0.95] md:text-[120px]">
-        Rivervale <em>Shared House</em>
-      </h1>
-    </main>
+    <>
+      <Nav tone="overImage" />
+      <main>
+        <Hero />
+        <Intro />
+        <Rooms />
+        <Facilities />
+        <PlanYourStay />
+        <Cta />
+      </main>
+      <Footer />
+    </>
   );
 }

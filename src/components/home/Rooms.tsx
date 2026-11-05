@@ -1,0 +1,50 @@
+import { RoomTile } from "@/components/ui/RoomTile";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { rooms, site, ui } from "@/content/site";
+import { RoomRail } from "./RoomRail";
+
+// Figma: Home Rooms (7:493 desktop, 7:661 mobile). Desktop: heading + aside, full-width Common areas tile (1320x560), then 4 bedroom tiles
+// (4 across; 2 across on tablet). Mobile: horizontal snap rail with all five rooms.
+// `flush` top padding: the Intro section above already supplies the 160/80px.
+export function Rooms() {
+  const r = site.roomsSection;
+  const [common, ...bedrooms] = rooms;
+  return (
+    <section id="rooms" aria-labelledby="rooms-title" className="bg-paper pb-20 text-ink md:pb-40">
+      <div className="shell">
+        <div className="flex items-end justify-between gap-6">
+          <div>
+            <SectionHeading id="rooms-title" eyebrow={r.eyebrow} title={r.title} />
+            <p className="mt-3 text-caption text-stone md:hidden">
+              {r.swipeHint}
+              <span aria-hidden="true">{"  →"}</span>
+            </p>
+          </div>
+          <p className="hidden text-caption text-stone md:block">{r.aside}</p>
+        </div>
+      </div>
+
+      {/* TODO(refactor): rail and grid both render all tiles (one is display:none per breakpoint). Images in the hidden one never load (lazy), but the DOM is doubled. */}
+      {/* mobile rail */}
+      <div className="mt-8 md:hidden">
+        <RoomRail label={r.eyebrow}>
+          {rooms.map((room) => (
+            <div key={room.slug} style={{ width: ui.roomRail.tileWidth }} className="shrink-0 snap-start">
+              <RoomTile room={room} linkLabel={r.tileLink} sizes="280px" />
+            </div>
+          ))}
+        </RoomRail>
+      </div>
+
+      {/* desktop + tablet */}
+      <div className="shell mt-12 hidden flex-col gap-12 md:flex">
+        <RoomTile room={common} linkLabel={r.wideLink} sizes="(min-width:1440px) 1320px, calc(100vw - 80px)" wide />
+        <div className="grid grid-cols-2 gap-6 xl:grid-cols-4">
+          {bedrooms.map((room) => (
+            <RoomTile key={room.slug} room={room} linkLabel={r.tileLink} sizes="(min-width:1200px) 312px, 50vw" />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

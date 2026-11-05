@@ -14,3 +14,10 @@ Figma-only notes, kept out of the site (see CLAUDE.md):
 Copy rule: no talk about photos or process in guest-facing text (no "in the photos", "as it is today"). Write like a normal listing; claims still must be visible in a photo or owner-confirmed.
 
 Note: with all HOLD items still null, the site renders the empty-contacts state (see DESIGN_HANDOFF.md, P2 update).
+
+## Phase 1 additions (text taken from Figma, not from the original site.ts)
+- Nav links: Rooms / The house / Plan your stay (Figma main frames say "Stay details" / "Location"; the later Empty-contacts frame says "Plan your stay", used here). Confirm with owner.
+- Footer: tagline "Short stays in Rivervale, WA 6103."; Stay column "Check-in from 3 PM / Check-out by 10 AM / Location" (desktop only).
+- Rooms section: "Choose a room." / "Common areas and four bedrooms" / "Swipe to see all five".
+- CTA eyebrow "Get in touch". Contact labels WhatsApp / Email / Call.
+- Map embed bbox (site.planYourStay.map.embed) is approximate for the suburb centre; check the framing, no marker.

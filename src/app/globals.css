@@ -9,9 +9,31 @@
   --color-brass-text: #8a5a12;
   --color-hairline: #dcd5c7;
   --color-hairline-on-ink: #2a3045;
+  --color-scrim: #12182b; /* Figma color/scrim: ink, used with alpha in photo gradients */
 
   --font-display: var(--font-instrument-serif), Georgia, serif;
   --font-sans: var(--font-geist), system-ui, sans-serif;
+
+  /* Figma type styles. Display sizes pair with `font-display`. Mobile variants use the -m suffix. */
+  --text-h1: 120px;   --text-h1--line-height: 0.95; --text-h1--letter-spacing: -0.02em;
+  --text-h1-m: 52px;  --text-h1-m--line-height: 0.95; --text-h1-m--letter-spacing: -0.01em;
+  --text-h2: 72px;    --text-h2--line-height: 1;    --text-h2--letter-spacing: -0.01em;
+  --text-h2-m: 40px;  --text-h2-m--line-height: 1.05; --text-h2-m--letter-spacing: -0.005em;
+  --text-h3: 32px;    --text-h3--line-height: 1.15;
+  --text-h4: 26px;    --text-h4--line-height: 1.15;   /* facility captions, plan-your-stay values */
+  --text-h4-m: 22px;  --text-h4-m--line-height: 1.15;
+  --text-cta: 88px;   --text-cta--line-height: 1;     --text-cta--letter-spacing: -0.01em;
+  --text-brand: 56px; --text-brand--line-height: 1;   --text-brand--letter-spacing: -0.01em; /* footer name */
+  --text-wordmark: 28px; --text-wordmark--line-height: 1.15;
+  --text-wordmark-m: 24px; --text-wordmark-m--line-height: 1.15;
+  --text-fact: 40px;  --text-fact--line-height: 1;
+  --text-body-lg: 20px; --text-body-lg--line-height: 1.6;
+  --text-body: 18px;  --text-body--line-height: 1.6;
+  --text-body-m: 17px; --text-body-m--line-height: 1.6;
+  --text-label: 13px; --text-label--line-height: 1.4; --text-label--letter-spacing: 0.08em; --text-label--font-weight: 500;
+  --text-btn: 16px;   --text-btn--line-height: 1;   --text-btn--font-weight: 500;
+  --text-nav: 15px;   --text-nav--line-height: 1;
+  --text-caption: 14px; --text-caption--line-height: 1.5;
 
   --radius-image: 2px;
   --radius-image-lg: 4px;
@@ -37,6 +59,40 @@ body {
 
 @media (min-width: 768px) {
   body { font-size: 18px; }
+}
+
+/* Page gutter: 20 mobile, 40 tablet, 60 desktop; content caps at 1320 and centres above 1440. */
+@utility shell {
+  margin-inline: auto;
+  max-width: 1440px;
+  padding-inline: 20px;
+  @media (min-width: 768px) { padding-inline: 40px; }
+  @media (min-width: 1200px) { padding-inline: 60px; }
+}
+
+/* `touch:` = no hover capability. Tailwind's own `hover:` already only fires under (hover: hover). */
+@custom-variant touch (@media (hover: none));
+
+/* Desktop hero scrims (Figma): bottom 0 -> 6% (mid) -> 78%, left 38% -> 0 across the left half, top 180px nav scrim 40% -> 0. */
+.hero-scrim-d {
+  background-image:
+    linear-gradient(to bottom, transparent 0%, color-mix(in srgb, var(--color-scrim) 6%, transparent) 50%, color-mix(in srgb, var(--color-scrim) 78%, transparent) 100%),
+    linear-gradient(to right, color-mix(in srgb, var(--color-scrim) 38%, transparent) 0%, transparent 50%);
+}
+.hero-scrim-nav {
+  background-image: linear-gradient(to bottom, color-mix(in srgb, var(--color-scrim) 40%, transparent), transparent);
+}
+
+/* Mobile hero scrim: 5 stops, too many for from/via/to utilities. Figma stops 0 / 15 / 35 / 55 / 100%. */
+.hero-scrim-m {
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--color-scrim) 55%, transparent) 0%,
+    color-mix(in srgb, var(--color-scrim) 0%, transparent) 15%,
+    color-mix(in srgb, var(--color-scrim) 25%, transparent) 35%,
+    color-mix(in srgb, var(--color-scrim) 80%, transparent) 55%,
+    color-mix(in srgb, var(--color-scrim) 95%, transparent) 100%
+  );
 }
 
 :focus-visible {
