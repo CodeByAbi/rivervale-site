@@ -3,8 +3,8 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { rooms, site, ui } from "@/content/site";
 import { RoomRail } from "./RoomRail";
 
-// Figma: Home Rooms (7:493 desktop, 7:661 mobile). Desktop: heading + aside, full-width Common areas tile (two 4:5 photos), then 4 bedroom tiles
-// (4 across; 2 across on tablet). Mobile: horizontal snap rail with all five rooms.
+// Figma: Home Rooms (7:493 desktop, 7:661 mobile). Desktop: heading + aside, full-width Common areas tile (two 4:5 photos), then 5 bedroom tiles
+// (5 across; 2 across on tablet). Mobile: horizontal snap rail with all six rooms.
 // `flush` top padding: the Intro section above already supplies the 160/80px.
 export function Rooms() {
   const r = site.roomsSection;
@@ -40,9 +40,10 @@ export function Rooms() {
       {/* desktop + tablet */}
       <div className="shell mt-12 hidden flex-col gap-12 md:flex">
         <RoomTile room={common} linkLabel={r.wideLink} sizes="(min-width:1440px) 648px, calc(50vw - 52px)" wide second="common-areas/03-fireplace-detail" reveal="rooms-wide" />
-        <div className="grid grid-cols-2 gap-6 xl:grid-cols-4">
+        {/* Tablet keeps 2 columns (CLAUDE.md); an odd last tile is centred so the row reads deliberate, not unfinished. */}
+        <div className="grid grid-cols-2 gap-6 xl:grid-cols-5 max-xl:[&>:last-child:nth-child(odd)]:col-span-2 max-xl:[&>:last-child:nth-child(odd)]:w-[calc(50%-12px)] max-xl:[&>:last-child:nth-child(odd)]:justify-self-center">
           {bedrooms.map((room) => (
-            <RoomTile key={room.slug} room={room} linkLabel={r.tileLink} sizes="(min-width:1200px) 312px, 50vw" reveal="rooms-tiles" />
+            <RoomTile key={room.slug} room={room} linkLabel={r.tileLink} sizes="(min-width:1200px) 245px, 50vw" reveal="rooms-tiles" />
           ))}
         </div>
       </div>

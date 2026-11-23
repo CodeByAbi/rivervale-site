@@ -557,6 +557,102 @@
   ],
   "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADQAgCdASoQABUAA4BaJYwC7AEWO2UzHp1G/Jd0L3eAAPx+CzToHq42VIS25SdZ6x6ioc34ty+O8IrIikVy03ei25qfZd2deYkxtEE8SyMsXKRYkAA="
  },
+ "room-5/01-bedroom-wide": {
+  "id": "room-5/01-bedroom-wide",
+  "room": "room-5",
+  "name": "01-bedroom-wide",
+  "alt": "Room 5: bed with charcoal lattice-pattern quilt and mustard cushions, white built-in cupboards along one wall and a split-system air conditioner.",
+  "role": "room-cover",
+  "width": 1536,
+  "height": 2048,
+  "widths": [
+   480,
+   768,
+   1200,
+   1536
+  ],
+  "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADQAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JYwCzgCDllcxerAwOPgAA/K2qqiHz2bA6YV7c+/3Iqcbf48Ifs2IpoUfd/2wwhih0lxMGtwcbmlgAAAA="
+ },
+ "room-5/02-bedroom-cabinets": {
+  "id": "room-5/02-bedroom-cabinets",
+  "room": "room-5",
+  "name": "02-bedroom-cabinets",
+  "alt": "Room 5 with a TV and soundbar on the benchtop above white cupboards.",
+  "role": "gallery",
+  "width": 1536,
+  "height": 2048,
+  "widths": [
+   480,
+   768,
+   1200,
+   1536
+  ],
+  "blurDataURL": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADwAwCdASoQABUAPu1kq04ppaQiMAgBMB2JYwDG9CPg+UExPANdoTQAAPytsKEkX0IwCtPgmu6vC+Jg3BODOY5NPblLFw4rp6zyM7p0K0m01UblmjTSWkPAAAA="
+ },
+ "room-5/03-bedroom-angle": {
+  "id": "room-5/03-bedroom-angle",
+  "room": "room-5",
+  "name": "03-bedroom-angle",
+  "alt": "Room 5 bed under a window with white timber-look blinds and a floor lamp.",
+  "role": "gallery",
+  "width": 1536,
+  "height": 2048,
+  "widths": [
+   480,
+   768,
+   1200,
+   1536
+  ],
+  "blurDataURL": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwAwCdASoQABUAPu1mqk2ppaQiMAgBMB2JYwC7ACLE88rg4dV3eT8QAPx+APueAIB2I3TWxQXCG8EqrjNRK7LgTNzbBSRAnk5Gd2lwZ5j0bUAAAAA="
+ },
+ "room-5/04-tv-cabinets": {
+  "id": "room-5/04-tv-cabinets",
+  "room": "room-5",
+  "name": "04-tv-cabinets",
+  "alt": "TV and soundbar on a dark benchtop above white cupboards.",
+  "role": "gallery",
+  "width": 1536,
+  "height": 2048,
+  "widths": [
+   480,
+   768,
+   1200,
+   1536
+  ],
+  "blurDataURL": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAACwAwCdASoQABUAPu1qrU8ppiQiMAgBMB2JYwAAUzOAoS8/DOb8gAD3rr60wiJqTztm9O92ptEW9U8jhvkFI29xeSxbbh4aa5fugRAf8OtMvpmTH8Rvy0RAAAA="
+ },
+ "room-5/05-bed-window": {
+  "id": "room-5/05-bed-window",
+  "room": "room-5",
+  "name": "05-bed-window",
+  "alt": "Bed with mustard and navy cushions, a glass side table and a floor lamp.",
+  "role": "gallery",
+  "width": 1536,
+  "height": 2048,
+  "widths": [
+   480,
+   768,
+   1200,
+   1536
+  ],
+  "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAABwAwCdASoQABUAPu1kqU4ppaOiMAgBMB2JQAAKZI8g0jfDasAA/c8wtiWm2KMDAY+pO0KQzss4fcnota0vFFrAhxf+aYaOjtCWHVoyDAAAAA=="
+ },
+ "room-5/06-bed-window-2": {
+  "id": "room-5/06-bed-window-2",
+  "room": "room-5",
+  "name": "06-bed-window-2",
+  "alt": "Window with white blinds above the bed and a split-system air conditioner.",
+  "role": "gallery",
+  "width": 1536,
+  "height": 2048,
+  "widths": [
+   480,
+   768,
+   1200,
+   1536
+  ],
+  "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACwAwCdASoQABUAPu1kq04ppaQiMAgBMB2JYwC/OA6YKVsZFzpoAAD9zqhUZmbtHdH9d3IPlnOG+0q12WvPGyw5Ri6372cyUXe0mAAA"
+ },
  "room-6/01-bedroom-wide": {
   "id": "room-6/01-bedroom-wide",
   "room": "room-6",
