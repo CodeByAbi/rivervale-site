@@ -17,7 +17,8 @@
   /* Figma type styles. Display sizes pair with `font-display`. Mobile variants use the -m suffix. */
   --text-h1: 120px;   --text-h1--line-height: 0.95; --text-h1--letter-spacing: -0.02em;
   --text-h1-m: 52px;  --text-h1-m--line-height: 0.95; --text-h1-m--letter-spacing: -0.01em;
-  --text-h2: 72px;    --text-h2--line-height: 1;    --text-h2--letter-spacing: -0.01em;
+  --text-h1-t: 88px;  --text-h1-t--line-height: 0.95; --text-h1-t--letter-spacing: -0.02em; /* utility-page titles (Privacy, Search) from 768px; Figma has no frame for them */
+  --text-h2: 72px;   --text-h2--line-height: 1;    --text-h2--letter-spacing: -0.01em;
   --text-h2-m: 40px;  --text-h2-m--line-height: 1.05; --text-h2-m--letter-spacing: -0.005em;
   --text-h3: 32px;    --text-h3--line-height: 1.15;
   --text-h4: 26px;    --text-h4--line-height: 1.15;   /* facility captions, plan-your-stay values */

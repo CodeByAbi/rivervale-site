@@ -525,6 +525,96 @@
     "hero_reason": null
   },
   {
+    "output": "figma-assets/room-5/01-bedroom-wide.jpg",
+    "room": "room-5",
+    "size": [
+      1536,
+      2048
+    ],
+    "orientation": "portrait",
+    "quality": "Shows full room; wide-angle lean.",
+    "sensitivity": "none found after zoomed review",
+    "role": "room-cover",
+    "alt": "Room 5: bed with charcoal lattice-pattern quilt and mustard cushions, white built-in cupboards along one wall and a split-system air conditioner.",
+    "needs_original": true,
+    "hero_reason": null
+  },
+  {
+    "output": "figma-assets/room-5/02-bedroom-cabinets.jpg",
+    "room": "room-5",
+    "size": [
+      1536,
+      2048
+    ],
+    "orientation": "portrait",
+    "quality": "Wide; similar to 01.",
+    "sensitivity": "none found after zoomed review",
+    "role": "gallery",
+    "alt": "Room 5 with a TV and soundbar on the benchtop above white cupboards.",
+    "needs_original": true,
+    "hero_reason": null
+  },
+  {
+    "output": "figma-assets/room-5/03-bedroom-angle.jpg",
+    "room": "room-5",
+    "size": [
+      1536,
+      2048
+    ],
+    "orientation": "portrait",
+    "quality": "Wide; similar to 01.",
+    "sensitivity": "none found after zoomed review",
+    "role": "gallery",
+    "alt": "Room 5 bed under a window with white timber-look blinds and a floor lamp.",
+    "needs_original": true,
+    "hero_reason": null
+  },
+  {
+    "output": "figma-assets/room-5/04-tv-cabinets.jpg",
+    "room": "room-5",
+    "size": [
+      1536,
+      2048
+    ],
+    "orientation": "portrait",
+    "quality": "Cables visible.",
+    "sensitivity": "none found after zoomed review",
+    "role": "gallery",
+    "alt": "TV and soundbar on a dark benchtop above white cupboards.",
+    "needs_original": true,
+    "hero_reason": null
+  },
+  {
+    "output": "figma-assets/room-5/05-bed-window.jpg",
+    "room": "room-5",
+    "size": [
+      1536,
+      2048
+    ],
+    "orientation": "portrait",
+    "quality": "Detail.",
+    "sensitivity": "none found after zoomed review",
+    "role": "gallery",
+    "alt": "Bed with mustard and navy cushions, a glass side table and a floor lamp.",
+    "needs_original": true,
+    "hero_reason": null
+  },
+  {
+    "output": "figma-assets/room-5/06-bed-window-2.jpg",
+    "room": "room-5",
+    "size": [
+      1536,
+      2048
+    ],
+    "orientation": "portrait",
+    "quality": "Duplicate of 05.",
+    "sensitivity": "none found after zoomed review",
+    "role": "gallery",
+    "alt": "Window with white blinds above the bed and a split-system air conditioner.",
+    "needs_original": true,
+    "hero_reason": null
+  },
+  {
     "output": "figma-assets/room-6/01-bedroom-wide.jpg",
     "room": "room-6",
     "size": [
