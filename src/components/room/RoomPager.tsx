@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { site, type Room } from "@/content/site";
 
-// Figma: Prev / next bar. Hairlines top and bottom, "Previous" left, "Next" right (wraps around the five rooms).
+// Figma: Prev / next bar. Hairlines top and bottom, "Previous" left, "Next" right (wraps around the six rooms).
 export function RoomPager({ prev, next }: { prev: Room; next: Room }) {
   const p = site.roomPage;
   const name = "font-display text-h4-m md:text-h3";

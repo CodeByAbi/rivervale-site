@@ -90,7 +90,7 @@ None are required or read by the code today. `.env*` is gitignored. If any are a
 
 ## Asset management
 
-- Only photos in `figma-assets/<room>/` are used (common-areas, room-1, room-2, room-4, room-6; rooms 3 and 5 do not exist).
+- Only photos in `figma-assets/<room>/` are used (common-areas, room-1, room-2, room-4, room-5, room-6; room 3 does not exist).
 - To replace or add a photo: put it in `figma-assets/<room>/`, add its entry (alt text, role) to `asset-manifest.json`, run `npm run images`.
 - `asset/` holds raw originals, including photos excluded for sensitivity. Never publish or reference them.
 - All current photos are portrait and low resolution; landscape originals for the hero and room covers are wanted (see [CONTENT_TODO.md](CONTENT_TODO.md)).

@@ -67,7 +67,7 @@ export const site = {
     title: "Choose a room.",
     aside: "Common areas and four bedrooms", // desktop only
         pendingNote: "Two more rooms are coming. Ask us about availability.",
-    tileLink: "View room",swipeHint: "Swipe to see all five", // mobile rail only
+    tileLink: "View room",swipeHint: "Swipe to see all six", // mobile rail only
     wideLink: "View", // label on the full-width Common areas tile (desktop)
   },
 
@@ -317,6 +317,25 @@ export const rooms: Room[] = [
       "room-4/04-cushions",
       "room-4/05-door-rack",
       "room-4/06-rack-tv",
+    ),
+  },
+  {
+    slug: "room-5",
+    title: "Room 5",
+    cover: "room-5/01-bedroom-wide",
+    pageCover: null,
+    coverPosition: "35% 70%",
+    tileNote: "Built-in cupboards and a TV with soundbar.",
+    locationFact: null,
+    description:
+      "A bed with a charcoal lattice quilt and mustard cushions sits under a window with white blinds, beside a glass side table and floor lamp. White built-in cupboards run along one wall, with a TV and soundbar on the benchtop and a split-system air conditioner above the window.",
+    bed: null,
+    gallery: g(
+      "room-5/03-bedroom-angle",
+      "room-5/02-bedroom-cabinets",
+      "room-5/05-bed-window",
+      "room-5/04-tv-cabinets",
+      "room-5/06-bed-window-2",
     ),
   },
   {

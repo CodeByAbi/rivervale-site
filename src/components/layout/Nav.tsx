@@ -2,7 +2,7 @@ import { actions, contactLinks, rooms, site, ui } from "@/content/site";
 import { NavBar } from "./NavBar";
 
 // Server side of the nav: turns site.ts into plain props (what exists, what is null) so the client bar and menu hold no content logic.
-// Mobile menu items follow Figma: Home, the five rooms, then Plan your stay (Figma's "Stay details" + "Location", merged like the nav link).
+// Mobile menu items follow Figma: Home, the six rooms, then Plan your stay (Figma's "Stay details" + "Location", merged like the nav link).
 export function Nav({ tone = "light" }: { tone?: "light" | "overImage" }) {
   const a = actions();
   const n = site.nav;
