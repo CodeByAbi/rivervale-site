@@ -24,7 +24,9 @@ export function Rooms() {
         </div>
       </div>
 
-      {/* TODO(refactor): rail and grid both render all tiles (one is display:none per breakpoint). Images in the hidden one never load (lazy), but the DOM is doubled. */}
+      {/* shortcut: rail and grid both render the tiles (one is display:none per breakpoint). Measured 2026-11-24: hidden copy is 52-68 of 345 page nodes, ~8 KB of 110 KB HTML,
+          and its images never request (lazy + display:none). The two layouts differ in structure (Common areas is one photo in the rail, two in the grid), so one DOM would need
+          a different tile component per breakpoint anyway. Revisit if the room count grows well past six. */}
       {/* mobile rail */}
       {/* The rail reveals as one block: staggering tiles inside a horizontal scroller would animate the ones off to the right for no reason. */}
       <div data-reveal="rooms-rail" className="mt-8 md:hidden">

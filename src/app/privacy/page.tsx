@@ -14,7 +14,7 @@ export default function PrivacyPage() {
     <>
       <Nav />
       <main className="shell flex flex-col gap-10 pt-12 pb-20 md:pt-16 md:pb-32 xl:flex-row xl:gap-[136px] xl:pt-24 xl:pb-40">
-        <h1 className="font-display text-h1-m md:text-[88px] md:leading-[0.95] md:tracking-[-0.02em] xl:w-[312px] xl:shrink-0">{p.title}</h1>
+        <h1 className="font-display text-h1-m md:text-h1-t xl:w-[312px] xl:shrink-0">{p.title}</h1>
         <div className="flex max-w-[640px] flex-col gap-10">
           {p.sections.map((s) => (
             <section key={s.title} className="flex flex-col gap-3 border-t border-hairline pt-6">

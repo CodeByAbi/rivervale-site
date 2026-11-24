@@ -5,11 +5,13 @@ import type { NextConfig } from "next";
 const dev = process.env.NODE_ENV !== "production"; // React dev mode needs eval for callstack reconstruction; never in prod
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
-  "font-src 'self'",
-  "connect-src 'self'",
+  // Hostex widgets: script from hostex.io, API on w.hostexbooking.site, photos on bs-image.myhostex.com; the results widget's map uses Google Maps.
+  `script-src 'self' 'unsafe-inline' https://hostex.io https://maps.googleapis.com${dev ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline' https://hostex.io https://fonts.googleapis.com",
+  "img-src 'self' data: blob: https://bs-image.myhostex.com https://*.hostex.io https://*.hostexbooking.site https://maps.googleapis.com https://maps.gstatic.com https://*.ggpht.com",
+  "font-src 'self' https://hostex.io https://fonts.gstatic.com",
+  "connect-src 'self' https://hostex.io https://w.hostexbooking.site https://maps.googleapis.com",
+  "worker-src blob:",
   "frame-src https://www.openstreetmap.org",
   "object-src 'none'",
   "base-uri 'self'",

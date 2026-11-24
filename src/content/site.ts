@@ -138,12 +138,20 @@ export const site = {
   privacy: {
     title: "Privacy",
     sections: [
-      { title: "What this site collects", body: "This site has no forms, accounts or payments. We do not ask you for personal details here." },
+      { title: "What this site collects", body: "This site has no accounts or payments. We do not ask you for personal details here. The availability search asks only for dates and number of guests." },
+      { title: "Availability search", body: "The search on the home page and the search page is provided by Hostex, our booking software. When those pages load, your browser connects to Hostex and Hostex receives your IP address. Your dates and guest numbers are sent to Hostex to find available stays. The results page also loads Google Maps and Google Fonts, so Google receives your IP address too. These providers may set their own cookies. Their privacy policies apply to what they collect." },
       { title: "When you contact us", body: "If you message, email or call us, we use what you send only to answer you and arrange your stay. We do not sell or share it." },
-      { title: "Maps", body: "The map is loaded from OpenStreetMap when you open the page. The map provider may set its own cookies." },
+      { title: "Maps", body: "The map is loaded from OpenStreetMap only after you choose to show it. The map provider may set its own cookies." },
       { title: "Booking through Airbnb", body: "Bookings made on Airbnb are covered by Airbnb’s own privacy policy." },
       { title: "Questions", body: "Contact us through any of the buttons on this site." },
     ],
+  },
+
+  // /search: always rendered under the Hostex results, so it also covers blocked scripts and empty results. Not in Figma.
+  search: {
+    fallback: "Not seeing results? Browse the rooms, or message us to ask about dates.",
+    noscript: "The availability search needs JavaScript.",
+    rooms: "See the rooms",
   },
 
   // Owner decision: neutral title for any unknown URL; Figma's "This room doesn't exist." only for an invalid room URL.

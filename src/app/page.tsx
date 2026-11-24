@@ -3,6 +3,7 @@ import { Hero } from "@/components/home/Hero";
 import { Intro } from "@/components/home/Intro";
 import { PlanYourStay } from "@/components/home/PlanYourStay";
 import { Rooms } from "@/components/home/Rooms";
+import { SearchCard } from "@/components/Hostex";
 import { Cta } from "@/components/layout/Cta";
 import { Footer } from "@/components/layout/Footer";
 import { Nav } from "@/components/layout/Nav";
@@ -16,6 +17,12 @@ export default function Home() {
       <Nav tone="overImage" />
       <main>
         <Hero />
+        {/* Search sits outside the hero: its animated (transform) ancestors would clip the widget's date and guest dropdowns. */}
+        <section aria-label="Check availability" className="relative z-10 bg-paper pt-10 md:pt-16">
+          <div className="shell">
+            <SearchCard />
+          </div>
+        </section>
         <Intro />
         <Rooms />
         <Facilities />

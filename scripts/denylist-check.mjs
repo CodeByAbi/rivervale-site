@@ -27,7 +27,8 @@ try {
 const PATTERNS = [
   [/(?:\+?61|\b0)[\s-]?4\d{2}[\s-]?\d{3}[\s-]?\d{3}\b/, "AU mobile number"],
   [/(?:\+\d{1,3}[\s-]?)?\(?\d{2,4}\)?[\s-]\d{3,4}[\s-]\d{3,4}\b/, "phone-like number"],
-  [/[\w.+-]+@[\w-]+\.[\w.-]+/, "email address"],
+  // Domain labels exclude "_": Turbopack chunk names like "node_modules_@swc_helpers_cjs_..." are not emails.
+  [/[\w.+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/, "email address"],
   [/\bwa\.me\/\d+/, "wa.me number link"],
   [/\b\d{1,4}[A-Za-z]?\s+[A-Z][a-z]+\s+(?:Street|St|Road|Rd|Avenue|Ave|Lane|Ln|Drive|Dr|Terrace|Tce)\b/, "street address"],
 ];
